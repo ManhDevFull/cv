@@ -31,6 +31,8 @@ function files(dir) {
   });
 }
 for (const [name, hash] of Object.entries(approved)) {
+  if (forbidden.test(name) && name !== "studio-motion.mp4")
+    throw Error("Unexpected asset type: " + name);
   const path = join(output, name);
   if (
     !existsSync(path) ||
@@ -86,7 +88,11 @@ if (existsSync(".git")) {
   }).split("\0");
   // Deleted legacy migrations no longer enter any build.
   for (const file of tracked)
-    if (existsSync(file) && (forbidden.test(file) || unlistedInput(file)))
+    if (
+      existsSync(file) &&
+      ((forbidden.test(file) && file !== "public/studio-motion.mp4") ||
+        unlistedInput(file))
+    )
       throw Error("Private tracked input: " + file);
   const history = execFileSync(
     "git",

@@ -11,11 +11,22 @@ Portfolio tiếng Việt, Anh và Nga. Next.js và TypeScript xuất HTML tĩnh 
 
 ## Trải nghiệm
 
-Ảnh studio trong `public/studio.webp` có kích thước 1672 × 941. Khung nội dung HTML của màn hình có góc trên trái tại (547, 351) và kích thước 572 × 334 trên ảnh gốc. Nếu thay ảnh cần đo lại vị trí và tâm phóng trong `src/app/globals.css` và `src/studio.js`. Không tách laptop khỏi mặt bàn.
+Cảnh văn phòng do Blender Cycles dựng từ hình khối, gồm 101 khung 1280 × 800 và hai ảnh đầu cuối 1920 × 1200. Camera xuất phát từ góc lệch 24°, vòng qua ghế và tiến về chính diện laptop. Mỗi khung có bốn tọa độ góc màn hình trong `src/data/camera.ts`. Bộ điều khiển trong `src/studio.js` vẽ khung đã giải mã lên canvas và dùng ma trận phối cảnh để đặt nội dung HTML vào đúng viền màn hình.
 
-Cuộn dọc điều khiển phần trăm của hoạt cảnh mô phỏng biên dịch. Chọn laptop để đi thẳng tới Matix. Sau khi đạt 100%, dự án ở lại trên màn hình một đoạn trước khi cuộn tới CV. Dùng mũi tên hoặc vuốt ngang để chuyển dự án. Escape đóng hộp thoại hoặc về đầu trang. Nút tạm dừng kiểm soát hiệu ứng lặp. Trang hỗ trợ tùy chọn giảm chuyển động của hệ điều hành.
+Cuộn dọc để điều khiển mô phỏng quá trình build Matix. Bấm laptop hoặc Dự án để tự động chạy đoạn này trong khoảng 2,3 giây. Cuộn tiếp sau khi thấy trang Matix để vào CV. Chọn màn hình để truy cập [website Matix](https://matix.ntmanh.io.vn/). Ảnh `public/matix-site.webp` được chụp từ bản dựng cục bộ của landing page ở 1440 × 828. Khi cập nhật giao diện Matix, chụp lại cùng tỷ lệ để tránh cắt nội dung.
 
-Nội dung trong `src/components/resume.tsx` hoạt động cả khi tắt JavaScript. Các biểu tượng Lucide được xuất thành SVG nội tuyến. Phông chữ có giấy phép trong `public/fonts/`. Ảnh Matix lấy từ trang ứng dụng trên Google Play, Vertex và Adam Store từ demo của các dự án, NTM từ bản studio. Ảnh nền bàn làm việc được tạo riêng cho website.
+Dùng mũi tên hoặc vuốt ngang để chuyển dự án. Escape đóng hộp thoại hoặc về đầu trang. Nút tạm dừng kiểm soát hiệu ứng lặp. Khi trình duyệt yêu cầu giảm chuyển động, bật tiết kiệm dữ liệu hoặc không đọc được MP4, trang dùng hai ảnh tĩnh và vẫn cập nhật tiến trình.
+
+Để dựng lại cảnh, dùng Blender 5.2.3, ImageMagick và FFmpeg. Có thể thay `final` bằng `test` để xem ba góc trước khi dựng đủ 101 khung. Sau khi xem bản đầy đủ mới chạy lệnh đóng gói rồi cập nhật mã băm của ba tệp studio.
+
+```sh
+frames=$(mktemp -d)
+blender -b -t 6 --factory-startup --python-exit-code 1 -P scripts/studio.py -- "$frames" final
+node scripts/pack-studio.mjs "$frames"
+sha256sum public/studio*
+```
+
+Nội dung trong `src/components/resume.tsx` hoạt động cả khi tắt JavaScript. Các biểu tượng Lucide được xuất thành SVG nội tuyến. Phông chữ có giấy phép trong `public/fonts/`. Ảnh ứng dụng Matix lấy từ Google Play, Vertex và Adam Store từ demo của các dự án, NTM từ bản studio.
 
 Chọn thẻ treo hoặc nút xem 3D để tải Three.js và mô hình. Có thể kéo, chạm hoặc dùng phím mũi tên để xoay vật thể. Trình xem dừng vẽ khi đứng yên hoặc khuất và giải phóng ngữ cảnh khi đóng. Nếu WebGL gặp lỗi, vẫn có thể đọc nội dung và truy cập liên kết.
 
@@ -29,4 +40,4 @@ Dựng lại vật thể bằng `blender --background --factory-startup -P scrip
 
 ## Phạm vi kiểm thử
 
-Đã thử trên Chromium với bảy kích thước từ 320 × 568 đến 1808 × 1052, các mốc 0%, 50% và 100%, chuyển qua bốn dự án, hộp thoại, tải PDF, đổi ngôn ngữ, điều hướng bằng cảm ứng mô phỏng, chế độ giảm chuyển động, tắt JavaScript và tắt WebGL. Bản tĩnh tiếng Việt tải khoảng 303 KB trong lần đo đầu trên máy cục bộ, chưa tính tiêu đề HTTP. Mô hình và bộ xem chỉ tải khi tương tác. Kết quả phụ thuộc trình duyệt, thiết bị và mạng. Chưa đo trên điện thoại thật.
+Đã thử trên Chromium với bảy kích thước từ 320 × 568 đến 1808 × 1052, các mốc 0%, 25%, 50%, 90% và 100%, chuyển qua bốn dự án, hộp thoại, tải PDF, đổi ngôn ngữ, điều hướng bằng cảm ứng mô phỏng, chế độ giảm chuyển động, tắt JavaScript và tắt WebGL. Bản tĩnh tiếng Việt tải khoảng 355 KB trong lần đo đầu trên máy cục bộ, chưa tính tiêu đề HTTP. Đoạn chuyển cảnh MP4 1,49 MB chỉ tải khi tương tác. Mô hình và bộ xem tải riêng khi mở chế độ 3D. Kết quả phụ thuộc trình duyệt, thiết bị và mạng. Chưa đo trên điện thoại thật.

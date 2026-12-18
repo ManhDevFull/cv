@@ -90,6 +90,17 @@ export function Resume({ lang }: { lang: Language }) {
                       </summary>
                       <p>{p.detail[lang]}</p>
                       <p>{p.tech.join(" · ")}</p>
+                      {p.site && (
+                        <p>
+                          <a
+                            href={p.site}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            matix.ntmanh.io.vn <ArrowUpRight />
+                          </a>
+                        </p>
+                      )}
                       <a
                         href={p.link}
                         data-home={p.id === "ntm" ? "" : undefined}

@@ -67,3 +67,6 @@ next-env.d.ts
 *.jpeg
 *.webp
 !public/*.webp
+
+# Approved Blender shot, checked by SHA-256
+!public/studio-motion.mp4

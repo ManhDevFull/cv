@@ -38,6 +38,7 @@ export const skills = [
 export const projects = [
   {
     id: "matix",
+    site: "https://matix.ntmanh.io.vn/",
     name: "Matix",
     year: "2026",
     period: "2026 —",

@@ -49,13 +49,17 @@ let markup =
   "</script></body></html>";
 for (const lang of locales)
   markup = markup.replaceAll('href="/' + lang + '/"', 'href="#' + lang + '"');
+const motion = readFileSync("public/studio-motion.mp4").toString("base64");
 const model = readFileSync("public/devices.glb").toString("base64");
 const viewerBundle = readFileSync("out/viewer.js").toString("base64");
 markup = markup
   .replace("<script>", "<script>\n")
   .replace(
     controller,
-    'document.querySelector("main").dataset.viewer="data:text/javascript;base64,' +
+    'document.querySelector(".desk").dataset.film="data:video/mp4;base64,' +
+      motion +
+      '";\n' +
+      'document.querySelector("main").dataset.viewer="data:text/javascript;base64,' +
       viewerBundle +
       '";\ndocument.querySelectorAll(".device").forEach(node=>node.dataset.model="data:model/gltf-binary;base64,' +
       model +

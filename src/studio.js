@@ -13,22 +13,42 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const motion = find("[data-motion]");
   const readout = find(".readout b"),
+    mobileBuild = find(".mobile-build"),
     status = find("[data-states]");
   const states = status.dataset.states.split("|"),
     logs = all(".log");
   const meter = find(".meter span"),
     title = find(".title"),
     hanger = find(".hanger");
+  const canvas = find(".move");
+  const context = canvas.getContext("2d", { alpha: false });
+  const screen = find(".display");
+  const info = find(".case-info");
+  const corners = desk.dataset.camera.split(",").map((n) => Number(n) / 100000);
+  const film = document.createElement("video");
+  film.muted = true;
+  film.playsInline = true;
+  film.preload = "auto";
   let index = -1,
     distance,
-    zoom,
-    shift,
+    width,
+    height,
+    startWidth,
+    endWidth,
+    startY,
+    endY;
+  let requested = 0,
+    tour = 0,
+    decoded = -1,
+    shown = -1,
     frame = 0,
-    last = -1;
+    seeking = 0,
+    loaded = false,
+    failed = false;
   const clamp = (n) => Math.min(1, Math.max(0, n));
   const pad = (n) => String(n).padStart(2, "0");
   function show(n) {
-    if (n === index) return;
+    if (index === n) return;
     const hadFocus =
       document.activeElement === laptop ||
       slides[index]?.contains(document.activeElement);
@@ -37,76 +57,233 @@
       slide.hidden = i !== n;
       intros[i].hidden = slide.hidden;
     });
-
+    info.hidden = n !== 0;
     cases.hidden = n < 0;
     laptop.hidden = n >= 0;
     stage.dataset.view = n < 0 ? "studio" : "work";
     if (n >= 0)
       find(".cases span").textContent = pad(n + 1) + " / " + pad(slides.length);
     if (hadFocus)
-      (n < 0 ? laptop : slides[n].querySelector("button")).focus({
+      (n < 0 ? laptop : slides[n].querySelector("button,a")).focus({
         preventScroll: true,
       });
   }
-  // Keep the projected screen and the desk on the same plane throughout the push-in.
-  function paint() {
-    frame = 0;
-    const progress = clamp(window.scrollY / distance);
-    if (progress === last) return;
-    last = progress;
-    const t = reduced.matches
-      ? Number(progress === 1)
-      : progress * progress * (3 - 2 * progress);
-    desk.classList.toggle("zoomed", t === 1);
+  // Map a rectangular HTML surface onto the projected display in this Blender frame.
+  function project(i) {
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = corners.slice(i * 8, i * 8 + 8);
+    const dx1 = x1 - x2,
+      dx2 = x3 - x2,
+      dx3 = x0 - x1 + x2 - x3;
+    const dy1 = y1 - y2,
+      dy2 = y3 - y2,
+      dy3 = y0 - y1 + y2 - y3;
+    const det = dx1 * dy2 - dx2 * dy1;
+    const g = (dx3 * dy2 - dx2 * dy3) / det,
+      h = (dx1 * dy3 - dx3 * dy1) / det;
+    const sx = 0.6911084,
+      sy = 0.6688578;
+    const matrix = [
+      (x1 - x0 + g * x1) / sx,
+      ((y1 - y0 + g * y1) * height) / (width * sx),
+      0,
+      g / (width * sx),
+      ((x3 - x0 + h * x3) * width) / (height * sy),
+      (y3 - y0 + h * y3) / sy,
+      0,
+      h / (height * sy),
+      0,
+      0,
+      1,
+      0,
+      x0 * width,
+      y0 * height,
+      0,
+      1,
+    ];
+    screen.style.transform = "matrix3d(" + matrix.join(",") + ")";
+  }
+  function display(i) {
+    if (i === shown) return;
+    shown = i;
+    const t = i / 100,
+      eased = t * t * (3 - 2 * t);
+    const scale = (startWidth + (endWidth - startWidth) * eased) / width;
+    const dy = startY + (endY - startY) * eased;
     desk.style.transform =
-      t === 1
-        ? "none"
-        : "translate3d(0," +
-          shift * t +
-          "px,0) scale(" +
-          (1 + (zoom - 1) * t) +
-          ")";
-    const fade = clamp(t * 3);
-    hanger.style.opacity = 1 - fade;
-    title.style.opacity = 1 - fade;
-    title.style.translate = "0 " + -fade * 25 + "%";
-    hanger.style.translate = "0 " + -fade * 110 + "%";
+      "translate3d(-50%,calc(-50% + " + dy + "px),0) scale(" + scale + ")";
+    desk.classList.toggle("zoomed", i === 100);
+    canvas.hidden = i === 0 || i === 100;
+    project(i);
+    const fade = clamp(t * 3.3);
+    title.style.opacity = hanger.style.opacity = 1 - fade;
+    title.style.translate = "0 " + -fade * 32 + "%";
+    hanger.style.translate = "0 " + -fade * 112 + "%";
     hanger.inert = fade === 1;
-    const pct = Math.floor(progress * 100);
+  }
+  function build(pct) {
     readout.textContent = pct + "%";
-    meter.style.transform = "scaleX(" + progress + ")";
+    meter.style.transform = "scaleX(" + pct / 100 + ")";
     status.textContent =
-      states[pct === 100 ? 3 : pct >= 55 ? 2 : pct > 0 ? 1 : 0];
-    logs.forEach((line, i) => {
-      line.style.visibility = pct >= [18, 48, 80][i] ? "visible" : "hidden";
+      states[pct === 100 ? 4 : pct >= 84 ? 3 : pct >= 44 ? 2 : pct > 0 ? 1 : 0];
+    mobileBuild.hidden = pct < 30 || pct === 100;
+    if (!mobileBuild.hidden)
+      mobileBuild.querySelector("span").textContent =
+        status.textContent + " · " + readout.textContent;
+    logs.forEach((line) => {
+      line.style.visibility =
+        pct >= Number(line.dataset.at) ? "visible" : "hidden";
     });
-    if (progress > 0.1)
+    if (pct > 0) {
       slides[0].querySelectorAll("img[loading=lazy]").forEach((img) => {
         img.loading = "eager";
       });
-    if (progress === 1 && index < 0) show(0);
-    if (progress < 1 && index >= 0) show(-1);
+    }
+    if (pct === 100 && index < 0) show(0);
+    if (pct !== 100 && index >= 0) show(-1);
+  }
+  function loadFilm() {
+    if (
+      film.src ||
+      reduced.matches ||
+      navigator.connection?.saveData ||
+      !context ||
+      !film.canPlayType("video/mp4")
+    )
+      return;
+    film.src = desk.dataset.film;
+    // Some mobile browsers defer video data indefinitely in low power mode.
+    setTimeout(() => {
+      if (!loaded && !failed) usePosters();
+    }, 2200);
+  }
+  // Coalesce scroll events while a seek is pending. Only paint complete frames:
+  // the canvas and the screen transform are committed in the same browser task.
+  function seek() {
+    if (
+      !loaded ||
+      seeking ||
+      requested === decoded ||
+      requested === 0 ||
+      requested === 100 ||
+      failed ||
+      reduced.matches
+    )
+      return;
+    seeking = requested;
+    film.currentTime = (seeking + 0.25) / 50;
+  }
+  film.addEventListener("loadeddata", () => {
+    loaded = true;
+    failed = false;
+    seek();
+  });
+  film.addEventListener("seeked", () => {
+    // Keep the frame number we requested, since browsers may round currentTime.
+    const i = seeking;
+    seeking = 0;
+    if (!i || !requested || requested === 100 || reduced.matches || failed)
+      return;
+    decoded = i;
+    context.drawImage(film, 0, 0);
+    display(decoded);
+    seek();
+  });
+  function usePosters() {
+    failed = true;
+    paint();
+  }
+  film.addEventListener("error", usePosters);
+  const poster = new Image();
+  function prepare() {
+    if (!poster.src) poster.src = "/studio-front.webp";
+    loadFilm();
+  }
+  function paint() {
+    frame = 0;
+    const target = Math.floor(clamp(window.scrollY / distance) * 100);
+    let pct = target;
+    // Bridge discrete mouse-wheel steps without taking over native scrolling.
+    const gap = target - requested;
+    if (
+      !tour &&
+      !reduced.matches &&
+      !failed &&
+      shown >= 0 &&
+      Math.abs(gap) > 1 &&
+      Math.abs(gap) < 20
+    ) {
+      pct = requested + Math.sign(gap) * Math.ceil(Math.abs(gap) * 0.35);
+      frame = requestAnimationFrame(paint);
+    }
+    if (pct === requested && shown >= 0 && !failed) return;
+    requested = pct;
+    build(pct);
+    if (pct > 0 && pct < 100) prepare();
+    if (pct === 0 || pct === 100) display(pct);
+    else if (failed || !film.src || reduced.matches)
+      display(pct < 25 ? 0 : 100);
+    else {
+      if (shown < 0) display(decoded > 0 ? decoded : 0);
+      if (decoded === requested) display(decoded);
+      else seek();
+    }
   }
   function resize() {
     const w = stage.clientWidth,
       h = stage.clientHeight;
-    desk.classList.remove("zoomed");
-    const width = desk.offsetWidth,
-      screen = width * (572 / 1672);
+    const portrait = w / h < 0.85;
+    startWidth = portrait
+      ? Math.min(1.68 * w, 1.27 * h)
+      : Math.min(1.66 * h, Math.max(1.35 * h, w));
+    endWidth = Math.min(1.365 * w, 1.56 * h);
+    startY = h * (portrait ? 0.605 : 0.5);
+    endY = h * (portrait ? 0.46 : 0.467);
+    desk.style.width = endWidth + "px";
+    width = parseFloat(getComputedStyle(desk).width);
+    height = (width * 5) / 8;
     distance = Math.max(1, (track.offsetHeight - h) * 0.6);
-    zoom = Math.max(1, Math.min(w * 0.91, h * 1.15) / screen);
-    const center = h * (w / h < 0.8 ? 0.46 : 0.465);
-    shift = center - (desk.offsetTop + desk.offsetHeight * (518 / 941 - 0.5));
-    desk.style.setProperty("--final-width", width * zoom + "px");
-    desk.style.setProperty("--final-center", center + "px");
-    last = -1;
+    shown = -1;
     paint();
   }
+  stage.addEventListener("wheel", prepare, { once: true, passive: true });
+  for (const el of all("[data-work]"))
+    el.addEventListener("pointerdown", prepare, { once: true, passive: true });
+  function cancelTour() {
+    if (tour) cancelAnimationFrame(tour);
+    tour = 0;
+  }
+  for (const event of [
+    "pointerdown",
+    "wheel",
+    "touchstart",
+    "keydown",
+    "resize",
+  ])
+    window.addEventListener(event, cancelTour, { passive: true });
+  reduced.addEventListener("change", cancelTour);
   function go(top) {
-    window.scrollTo({ top, behavior: reduced.matches ? "instant" : "smooth" });
+    cancelTour();
+    const start = window.scrollY;
+    if (reduced.matches || Math.max(start, top) > distance + 2) {
+      window.scrollTo({
+        top,
+        behavior: reduced.matches ? "instant" : "smooth",
+      });
+      return;
+    }
+    // The rendered camera path already eases in and out.
+    const duration = Math.max(220, (2300 * Math.abs(top - start)) / distance);
+    const begin = performance.now();
+    function step(now) {
+      const t = clamp((now - begin) / duration);
+      window.scrollTo({ top: start + (top - start) * t, behavior: "instant" });
+      tour = t < 1 ? requestAnimationFrame(step) : 0;
+    }
+    tour = requestAnimationFrame(step);
   }
   const home = () => go(0);
   const work = () => {
+    prepare();
     if (index > 0) show(0);
     go(Math.ceil(distance) + 1);
   };
