@@ -116,16 +116,30 @@ export async function present(
   }
   screen.colorSpace = T.SRGBColorSpace;
   screen.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  // In glTF, the Blender desk's vertical axis is Y and the front is +Z.
+  const pitch = Math.PI / 18;
+  const hingeToCenter = 1.265;
+  const glassOffset = 0.038;
   const [w, h, y, z] = badge
     ? [1.995, 2.63, -0.085, 0.025]
     : phone
       ? [1.54, 3.14, 0, 0.105]
-      : [3.73, 2.38, 0.24, -0.044];
+      : [
+          3.916,
+          2.39,
+          -1.044 +
+            hingeToCenter * Math.cos(pitch) +
+            glassOffset * Math.sin(pitch),
+          -0.08 -
+            hingeToCenter * Math.sin(pitch) +
+            glassOffset * Math.cos(pitch),
+        ];
   const display = new T.Mesh(
     new T.PlaneGeometry(w, h),
     new T.MeshBasicMaterial({ map: screen }),
   );
   display.position.set(0, y, z);
+  if (!badge && !phone) display.rotation.x = -pitch;
   device.add(display);
   device.traverse((o) => {
     if (o instanceof T.Mesh && o.material.name === "Acrylic") {

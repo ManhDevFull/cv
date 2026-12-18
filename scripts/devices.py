@@ -1,7 +1,7 @@
 """Blender background build of the three public portfolio objects."""
 import bpy
 from pathlib import Path
-from math import pi
+from math import cos, pi, sin
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -79,20 +79,49 @@ for x,z in [(-.832,.64),(-.832,.31),(.832,.36)]:
 box("Speaker",(0,-.105,1.624),(.43,.012,.043),dark,.005)
 
 root = group("Laptop")
-box("Lid",(0,.12,.25),(3.98,.086,2.61),silver,.042)
-box("Bezel",(0,.065,.25),(3.94,.032,2.56),glass,.016)
-box("Webcam",(0,.042,1.473),(.048,.018,.04),dark,.009)
-box("Hinge",(0,.053,-1.038),(3.26,.15,.109),dark,.054)
-box("Base",(0,-1.05,-1.135),(4,2.54,.133),silver,.066)
-box("Keyboard",(0,-.57,-1.06),(3.49,1.155,.025),dark,.012)
-for row in range(5):
-    for col in range(14):
-        if row==4 and 3<=col<=10:continue
-        box("Key",(-1.58+col*.243,-.132-row*.22,-1.021),(.222,.193,.05),keys,.018)
-box("Space",(0,-1.01,-1.021),(1.92,.193,.05),keys,.018)
-box("Pad trim",(0,-1.72,-1.068),(1.6,.97,.013),dark,.006)
-box("Trackpad",(0,-1.72,-1.06),(1.58,.954,.013),silver,.006)
+alloy = material("Space black", (.145, .155, .17), .7, .3)
+pitch = pi / 18
 
+# The display pivots around the hinge. Keep the active plane in devices.ts
+# in the same local coordinate system, just in front of the glass.
+def lid_part(name, offset, height, size, mat, bevel):
+    y = .08 + height * sin(pitch) - offset * cos(pitch)
+    z = -1.044 + height * cos(pitch) + offset * sin(pitch)
+    part = box(name, (0,y,z), size, mat, bevel)
+    part.rotation_euler.x = -pitch
+
+lid_part("Lid", 0, 1.25, (4,.043,2.5), alloy, .02)
+lid_part("Bezel", .027, 1.25, (3.988,.014,2.49), glass, .006)
+lid_part("Webcam", .036, 2.468, (.019,.005,.019), dark, .002)
+box("Hinge",(0,.08,-1.055),(3.53,.11,.06),glass,.025)
+box("Base",(0,-1.05,-1.135),(4,2.54,.133),alloy,.055)
+box("Keyboard",(0,-.57,-1.065),(3.2,1.11,.012),glass,.006)
+rows = [
+    [1.35] + [1]*12 + [1.2],
+    [1]*13 + [1.55],
+    [1.5] + [1]*12 + [1.5],
+    [1.75] + [1]*11 + [1.8],
+    [2.3] + [1]*10 + [2.3],
+    [1,1,1,1.36,5.5,1.36,1,1,1,1],
+]
+for row,widths in enumerate(rows):
+    x = -1.574
+    y = -.125 - row*.179
+    for column,weight in enumerate(widths):
+        width = weight * 3.148 / sum(widths)
+        box("Key",(x+width/2,y,-1.048),(width-.018,.16,.025),keys,.009)
+        if row == 0 and column == len(widths)-1:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24,radius=.059,depth=.006)
+            sensor = bpy.context.object
+            sensor.parent = root
+            sensor.location = (x+width/2,y,-1.034)
+            sensor.data.materials.append(dark)
+        x += width
+for side in [-1, 1]:
+    for j in range(36):
+        box("Grille",(side*1.78,-.052-j*.029,-1.067),(.16,.012,.004),dark,0)
+box("Pad trim",(0,-1.72,-1.068),(1.7,1.02,.007),glass,.003)
+box("Trackpad",(0,-1.72,-1.065),(1.68,1,.007),alloy,.003)
 # The laptop and desk rotate together so the keyboard stays on its surface.
 oak = material("Smoked oak", (.153, .077, .038), 0, .51)
 trim = material("Brass", (.53, .34, .12), .72, .35)
