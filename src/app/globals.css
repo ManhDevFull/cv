@@ -500,6 +500,9 @@ svg.lucide {
   content: "";
   background: url("/studio.webp") center/cover no-repeat;
 }
+.desk:has(.move:not([hidden]))::before {
+  visibility: hidden;
+}
 .desk::before,
 .move {
   mask-image: var(--mask);

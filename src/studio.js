@@ -45,6 +45,7 @@
   let requested = 0,
     currentPercent = -1,
     tour = 0,
+    playback = null,
     decoded = -1,
     shown = -1,
     frame = 0,
@@ -172,6 +173,7 @@
       return;
     const compact =
       Math.max(startWidth, endWidth) * devicePixelRatio < 1700 ||
+      stage.clientWidth < 650 ||
       navigator.connection?.effectiveType === "3g";
     film.src =
       compact && desk.dataset.compact && !desk.dataset.film.startsWith("data:")
@@ -187,6 +189,7 @@
   function seek() {
     if (
       !loaded ||
+      playback ||
       seeking ||
       requested === decoded ||
       requested === 0 ||
@@ -209,7 +212,14 @@
     // Keep the frame number we requested, since browsers may round currentTime.
     const i = seeking;
     seeking = 0;
-    if (!i || !requested || requested === last || reduced.matches || failed)
+    if (
+      !i ||
+      !requested ||
+      requested === last ||
+      reduced.matches ||
+      failed ||
+      playback
+    )
       return;
     decoded = i;
     context.drawImage(film, 0, 0);
@@ -228,6 +238,7 @@
   }
   function paint() {
     frame = 0;
+    if (playback) return;
     const progress = clamp(window.scrollY / distance);
     const target = Math.floor(progress * last);
     let nextFrame = target;
@@ -286,6 +297,14 @@
   function cancelTour() {
     if (tour) cancelAnimationFrame(tour);
     tour = 0;
+    if (playback) {
+      clearTimeout(playback.timeout);
+      film.cancelVideoFrameCallback(playback.callback);
+      film.onended = null;
+      playback = null;
+      film.pause();
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
   }
   for (const event of [
     "pointerdown",
@@ -296,7 +315,43 @@
   ])
     window.addEventListener(event, cancelTour, { passive: true });
   reduced.addEventListener("change", cancelTour);
-  function go(top) {
+  // Decode sequentially on a full forward trip. Manual scrolling and reverse
+  // motion still seek to the exact frame chosen by the visitor.
+  function playForward(top) {
+    const trip = {};
+    playback = trip;
+    const resume = () => {
+      if (playback === trip) go(top, false);
+    };
+    function present(now, { mediaTime }) {
+      if (playback !== trip) return;
+      const i = Math.round((mediaTime * (last + 1)) / film.duration);
+      if (loaded && !film.seeking && i > 0 && i < last) {
+        decoded = requested = i;
+        context.drawImage(film, 0, 0);
+        display(i);
+        currentPercent = Math.floor((100 * i) / last);
+        build(currentPercent);
+        window.scrollTo({
+          top: Math.ceil((distance * i) / last),
+          behavior: "instant",
+        });
+        clearTimeout(trip.timeout);
+        trip.timeout = setTimeout(resume, 500);
+      }
+      trip.callback = film.requestVideoFrameCallback(present);
+    }
+    film.onended = () => {
+      cancelTour();
+      window.scrollTo({ top, behavior: "instant" });
+    };
+    trip.timeout = setTimeout(resume, 700);
+    trip.callback = film.requestVideoFrameCallback(present);
+    film.currentTime = 0;
+    film.playbackRate = 1.5;
+    film.play().catch(resume);
+  }
+  function go(top, allowPlayback = true) {
     cancelTour();
     const start = window.scrollY;
     if (reduced.matches || Math.max(start, top) > distance + 2) {
@@ -306,8 +361,19 @@
       });
       return;
     }
+    if (
+      allowPlayback &&
+      start === 0 &&
+      top >= distance &&
+      !failed &&
+      film.src &&
+      film.requestVideoFrameCallback
+    ) {
+      playForward(top);
+      return;
+    }
     // The rendered camera path already eases in and out.
-    const duration = Math.max(220, (2300 * Math.abs(top - start)) / distance);
+    const duration = Math.max(220, (2667 * Math.abs(top - start)) / distance);
     const begin = performance.now();
     function step(now) {
       const t = clamp((now - begin) / duration);
