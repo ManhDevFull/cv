@@ -1,21 +1,19 @@
-import type { Metadata } from "next";
-import { LanguageBoundary } from "@/components/language-boundary";
-import "../globals.css";
-
-export const metadata: Metadata = {
-  title: "Data-driven CV",
-  description: "Dynamic, multilingual profile powered entirely by the database.",
-};
-
-type ParamsPromise = Promise<{ lang?: string }>;
-
-export default async function LangLayout({
+import { Document, pageMetadata } from "@/components/document";
+import { language } from "@/data/language";
+type Params = Promise<{ lang: string }>;
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return ["vi", "en", "ru"].map((lang) => ({ lang }));
+}
+export async function generateMetadata({ params }: { params: Params }) {
+  return pageMetadata(language((await params).lang));
+}
+export default async function Layout({
   children,
   params,
 }: {
   children: React.ReactNode;
-  params: ParamsPromise;
+  params: Params;
 }) {
-  const { lang } = await params;
-  return <LanguageBoundary lang={lang}>{children}</LanguageBoundary>;
+  return <Document lang={language((await params).lang)}>{children}</Document>;
 }

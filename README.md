@@ -1,69 +1,32 @@
-# Data-driven, Multilingual CV (Next.js + Prisma + PostgreSQL)
+# Nguyễn Thành Mạnh · Studio
 
-This project is a production-grade, database-first CV/profile site. All content (structure, ordering, activation, translations, and UI rendering hints) lives in PostgreSQL; React never hardcodes CV data. New sections, skills, experiences, or projects appear by inserting rows — no code edits.
+Portfolio tiếng Việt, Anh và Nga. Next.js và TypeScript xuất HTML tĩnh cho `/`, `/vi/`, `/en/` và `/ru/`. Tất cả dữ liệu nghề nghiệp nằm trong `src/data/portfolio.ts`. Website không cần cơ sở dữ liệu.
 
-## Stack
-- Next.js App Router, TypeScript, Tailwind CSS (RSC-first)
-- PostgreSQL (JSONB-heavy), Prisma ORM
-- API: `GET /api/profile/[slug]?lang=vi|en|ru`
-- Dynamic renderers keyed by `Section.uiConfig.variant` (`hero`, `timeline`, `cards`, `badges`, `icons`, `list`)
+## Chạy và kiểm tra
 
-## Setup
-1) Install deps  
-`npm install`
+- `npm ci` cài các gói theo lockfile. `npm run dev` chạy máy chủ phát triển.
+- `npm run lint` kiểm tra mã. `npm run build` xác thực tài nguyên, dựng trang, tối ưu HTML rồi kiểm tra lại thư mục `out/`. `npm start` phục vụ thư mục này.
+- `npm run preview` dựng thêm một tệp HTML độc lập bên ngoài kho mã. Đường dẫn xuất hiện khi hoàn tất. Tệp đã nhúng cả ba ngôn ngữ, phông chữ, ảnh, PDF và bộ xem 3D. Các liên kết tới dự án bên ngoài cần mạng.
+- Vercel dùng lệnh build và thư mục đầu ra trong `vercel.json`. Chỉ xuất nội dung đã kiểm tra. Không đưa tệp môi trường vào Git.
 
-2) Environment  
-Set `DATABASE_URL` and `DIRECT_URL` in `.env` (example already provided). Connection is SSL-required per Aiven cluster.
+## Trải nghiệm
 
-3) Migrate & seed  
-`npx prisma migrate dev`  
-`npm run db:seed`
+Ảnh studio trong `public/studio.webp` có kích thước 1672 × 941. Khung nội dung HTML của màn hình có góc trên trái tại (547, 351) và kích thước 572 × 334 trên ảnh gốc. Nếu thay ảnh cần đo lại vị trí và tâm phóng trong `src/app/globals.css` và `src/studio.js`. Không tách laptop khỏi mặt bàn.
 
-4) Run dev server  
-`npm run dev` then open `http://localhost:3000`. The home route auto-redirects to the first profile slug in the DB using the default language.
+Cuộn dọc điều khiển phần trăm của hoạt cảnh mô phỏng biên dịch. Chọn laptop để đi thẳng tới Matix. Sau khi đạt 100%, dự án ở lại trên màn hình một đoạn trước khi cuộn tới CV. Dùng mũi tên hoặc vuốt ngang để chuyển dự án. Escape đóng hộp thoại hoặc về đầu trang. Nút tạm dừng kiểm soát hiệu ứng lặp. Trang hỗ trợ tùy chọn giảm chuyển động của hệ điều hành.
 
-> Prisma migrate may print an `EPIPE` on Windows after applying migrations; the schema is still applied. Run `npx prisma generate` afterwards if needed.
+Nội dung trong `src/components/resume.tsx` hoạt động cả khi tắt JavaScript. Các biểu tượng Lucide được xuất thành SVG nội tuyến. Phông chữ có giấy phép trong `public/fonts/`. Ảnh Matix lấy từ trang ứng dụng trên Google Play, Vertex và Adam Store từ demo của các dự án, NTM từ bản studio. Ảnh nền bàn làm việc được tạo riêng cho website.
 
-## Data model (Prisma)
-- `Profile` — core identity, slug, level, DOB, metadata (JSONB)
-- `ProfileTranslation` — language-specific name/headline/summary + SEO fields
-- `Section` — dynamic blocks: key, order, isActive, `uiConfig` (JSONB), metadata
-- `SectionTranslation` — title/subtitle/description per language
-- `SectionItem` — entries inside a section: itemType, order, metadata (JSONB), isActive
-- `SectionItemTranslation` — per-language text/metadata for items
-- `Language` enum: `vi`, `en`, `ru`
+Chọn thẻ treo hoặc nút xem 3D để tải Three.js và mô hình. Có thể kéo, chạm hoặc dùng phím mũi tên để xoay vật thể. Trình xem dừng vẽ khi đứng yên hoặc khuất và giải phóng ngữ cảnh khi đóng. Nếu WebGL gặp lỗi, vẫn có thể đọc nội dung và truy cập liên kết.
 
-## Data flow
-- `getProfile(slug, lang)` (see `src/lib/profile.ts`) pulls the profile, sections, items, merges translation metadata, and returns a render-ready shape.
-- Server page: `app/[lang]/[slug]/page.tsx` uses `ProfileShell` + `SectionRenderer` to render purely from DB data and `uiConfig.variant`.
-- API route: `app/api/profile/[slug]/route.ts` returns the same payload for clients/preview tools.
-- SEO: `generateMetadata` reads `ProfileTranslation` for title/description/keywords and sets language alternates for `/vi|en|ru/{slug}`.
+## Thông tin liên hệ và tài nguyên
 
-## Adding or editing content (no code changes)
-Use SQL, Prisma Studio (`npx prisma studio`), or any DB tool to modify rows:
-1) Sections  
-   - Insert into `Section` with `key`, `displayOrder`, `isActive`, `uiConfig` (e.g. `{ "variant": "timeline", "columns": 1, "showMetadataKeys": ["company","startDate","endDate"] }`).  
-   - Add `SectionTranslation` rows for each language (`language`, `title`, `subtitle`, `description`).
-2) Items  
-   - Insert into `SectionItem` with `sectionId`, `itemType`, `displayOrder`, `metadata` (any JSON shape).  
-   - Add `SectionItemTranslation` rows per language (`title`, `subtitle`, `description`, `metadata` for localized labels).
-3) Content edits are DB-only; UI auto-renders based on `uiConfig.variant` and the metadata you store.
+Footer hiển thị thành phố và email công việc. Biến tùy chọn `PORTFOLIO_PUBLIC_PHONE` thêm liên kết gọi nhanh vào footer và mục liên hệ khi dựng trang. Dùng `.env.development.local` để xem riêng khi phát triển. Chỉ cấu hình số được phép công khai trên máy chủ. Số này sẽ đọc được trong HTML, kể cả bản ngoại tuyến. PDF tải về được biên soạn riêng và không chứa ngày sinh, số điện thoại hoặc địa chỉ nhà.
 
-## Adding a new language
-1) Extend the `Language` enum in `prisma/schema.prisma` and regenerate/migrate Prisma.  
-2) Add the language code to `supportedLanguages` in `src/lib/i18n.ts`.  
-3) Insert new `ProfileTranslation`, `SectionTranslation`, and `SectionItemTranslation` rows for the new language.  
-No JSON locale files are needed; translations stay in the database.
+Kiểm tra nội dung và siêu dữ liệu của từng tệp trước khi cập nhật SHA-256 trong `scripts/assets.json` và danh sách `.vercelignore`. Bộ kiểm tra xét tên tệp, mã băm, cấu trúc GLB, EXIF/XMP của WebP, mẫu dữ liệu nhúng và tên tệp trong lịch sử Git khi khả dụng. Vẫn cần duyệt trực quan. Không thêm tài liệu gốc hoặc dữ liệu dựng nhân vật vào kho mã.
 
-## Updating CV data
-- Profile text: update `ProfileTranslation` rows.
-- SEO: edit `seoTitle`, `seoDescription`, `seoKeywords`, `seoMetadata` in `ProfileTranslation`.
-- Ordering/visibility: change `displayOrder` or `isActive` on `Section`/`SectionItem`.
-- UI behavior: adjust `Section.uiConfig` (e.g., swap `variant` to `cards`, change `columns`, or tweak `showMetadataKeys`).
+Dựng lại vật thể bằng `blender --background --factory-startup -P scripts/devices.py`, sau đó dùng `gltf-transform meshopt public/devices.glb devices-optimized.glb` và thay bản gốc bằng bản nén đã kiểm tra. Phiên bản dùng cho bản này là Blender 5.2.3 và glTF Transform CLI 4.5.1. GLB chỉ chứa thẻ có dây và kẹp, điện thoại, laptop kèm mặt bàn.
 
-## Seeded profile
-The seed script (`prisma/seed.ts`) provisions:
-- Profile: Nguyễn Thành Mạnh (DOB 2005-11-18), level Senior
-- Languages: `vi`, `en`, `ru`
-- Sections: `hero`, `socials`, `skills`, `experience`, `projects`, `education`
-- JSONB-rich metadata for timelines, cards, badges, social icons, and SEO.
+## Phạm vi kiểm thử
+
+Đã thử trên Chromium với bảy kích thước từ 320 × 568 đến 1808 × 1052, các mốc 0%, 50% và 100%, chuyển qua bốn dự án, hộp thoại, tải PDF, đổi ngôn ngữ, điều hướng bằng cảm ứng mô phỏng, chế độ giảm chuyển động, tắt JavaScript và tắt WebGL. Bản tĩnh tiếng Việt tải khoảng 303 KB trong lần đo đầu trên máy cục bộ, chưa tính tiêu đề HTTP. Mô hình và bộ xem chỉ tải khi tương tác. Kết quả phụ thuộc trình duyệt, thiết bị và mạng. Chưa đo trên điện thoại thật.

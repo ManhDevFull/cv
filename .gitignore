@@ -39,3 +39,31 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private inputs and reconstruction work
+*.mp4
+*.mov
+*.blend*
+*.fbx
+*.obj
+*.ply
+*.pdf
+!public/nguyen-thanh-manh-cv.pdf
+/private/
+*.webm
+*.gltf
+*.glb
+!public/devices.glb
+*.splat
+*.npz
+*.npy
+*.onnx
+*.ckpt
+*.safetensors
+*.exr
+*.usd*
+*.png
+*.jpg
+*.jpeg
+*.webp
+!public/*.webp
