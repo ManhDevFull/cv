@@ -1,0 +1,1475 @@
+<!DOCTYPE html><html lang="vi"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Nguyễn Thành Mạnh — Full-stack &amp; Mobile Developer</title><meta name="description" content="Tôi xây dựng ứng dụng di động và hệ thống web, từ bản phác thảo đầu tiên đến khi sản phẩm tới tay người dùng."/><link rel="alternate" hrefLang="vi" href="/vi/"/><link rel="alternate" hrefLang="en" href="/en/"/><link rel="alternate" hrefLang="ru" href="/ru/"/><meta property="og:title" content="Nguyễn Thành Mạnh · Portfolio"/><meta property="og:description" content="Tôi xây dựng ứng dụng di động và hệ thống web, từ bản phác thảo đầu tiên đến khi sản phẩm tới tay người dùng."/><meta property="og:type" content="profile"/><meta name="twitter:card" content="summary"/><meta name="twitter:title" content="Nguyễn Thành Mạnh · Portfolio"/><meta name="twitter:description" content="Tôi xây dựng ứng dụng di động và hệ thống web, từ bản phác thảo đầu tiên đến khi sản phẩm tới tay người dùng."/><link rel="icon" href="/favicon.ico"><style>@font-face {
+  font-family: Tight;
+  src: url("/fonts/inter-tight-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Tight;
+  src: url("/fonts/inter-tight-vietnamese-wght-normal.woff2");
+  font-weight: 100 900;
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+  font-display: swap;
+}
+@font-face {
+  font-family: Tight;
+  src: url("/fonts/inter-tight-cyrillic-wght-normal.woff2");
+  font-weight: 100 900;
+  unicode-range: U+0400-045F;
+  font-display: swap;
+}
+@font-face {
+  font-family: Brush;
+  src: url("/fonts/caveat-brush-latin-400-normal.woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Anton;
+  src: url("/fonts/anton-latin-400-normal.woff2");
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+  padding: 12px 22px;
+  background: #092d20;
+  transform: translateY(-150%);
+}
+.skip:focus {
+  transform: none;
+}
+.track {
+  height: 280svh;
+}
+.stage {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+body {
+  --ease: cubic-bezier(0.22, 0.78, 0.22, 1);
+  background: #092d20;
+  color: white;
+  font-family: Tight, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+a {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #f7b953;
+  outline-offset: 4px;
+}
+button {
+  user-select: none;
+}
+[hidden] {
+  display: none !important;
+}
+.hanger {
+  z-index: 5;
+  width: min(19.5vw, 32dvh);
+  right: 1.3%;
+  top: -2px;
+  transform-origin: 50% 0;
+  transition:
+    transform 0.68s var(--ease),
+    opacity 0.55s;
+  animation: drop 1.85s 0.46s var(--ease) backwards;
+  pointer-events: none;
+}
+.badge {
+  display: block;
+  width: 100%;
+  aspect-ratio: 570/815;
+  background: url("/badge.webp") center/contain no-repeat;
+  position: relative;
+  transform-origin: 50% 0;
+  transform: rotate(4deg);
+  animation: sway 3.8s ease-in-out 2.2s infinite alternate;
+  container-type: inline-size;
+  filter: drop-shadow(6px 13px 11px #001c1644);
+}
+.paper {
+  display: flex;
+  text-align: left;
+  flex-direction: column;
+  position: absolute;
+  top: 48.8%;
+  left: 18.5%;
+  width: 63%;
+  color: #151918;
+  pointer-events: auto;
+  cursor: grab;
+}
+.id-header {
+  display: flex;
+  align-items: baseline;
+  font-size: 21cqw;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  padding-bottom: 4cqw;
+  border-bottom: 1px solid;
+}
+.id-header span {
+  color: #206643;
+}
+.id-header small {
+  margin-left: auto;
+  font-size: 4.3cqw;
+  letter-spacing: 0.02em;
+}
+.id-name {
+  font-size: 6.2cqw;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  margin: 4cqw 0 1cqw;
+}
+.id-role,
+.id-mail {
+  font-size: 4.2cqw;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.barcode {
+  height: 10cqw;
+  margin: 6cqw 0 2cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    #15241f 0 1px,
+    transparent 1px 3px,
+    #15241f 3px 5px,
+    transparent 5px 6px,
+    #15241f 6px 7px,
+    transparent 7px 10px,
+    #15241f 10px 14px,
+    transparent 14px 15px
+  );
+}
+dialog {
+  touch-action: auto;
+  overscroll-behavior: contain;
+  color: #14291d;
+  background: #fffef6;
+  padding: clamp(26px, 4vw, 54px);
+  width: min(92vw, 600px);
+  border: none;
+  max-height: 86dvh;
+  overflow: auto;
+  box-shadow: 0 24px 70px #011b1466;
+}
+dialog[open] {
+  animation: open 0.52s var(--ease);
+}
+dialog::backdrop {
+  background: #031e16a8;
+}
+dialog h2 {
+  font-size: clamp(32px, 4.2vw, 56px);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin: 16px 0;
+}
+dialog small {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  max-width: 90%;
+}
+dialog h3 {
+  margin-bottom: 0;
+}
+dialog p,
+dialog dl {
+  line-height: 1.55;
+}
+dialog p {
+  margin: 14px 0;
+}
+dialog dl div {
+  border-top: 1px solid #14301c33;
+  display: grid;
+  grid-template-columns: 27% 1fr;
+  padding: 8px 0;
+  font-size: 14px;
+}
+dt {
+  font-weight: 650;
+}
+dd {
+  margin: 0;
+}
+dialog a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font-size: 28px;
+  height: 40px;
+  width: 40px;
+}
+#language {
+  width: 240px;
+  display: none;
+}
+#language[open] {
+  display: grid;
+  gap: 16px;
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-110%) rotate(8deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  83% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(4deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+/* The studio scrolls away to reveal a text-first version of the portfolio. */
+.resume {
+  position: relative;
+  background: #f4f3ed;
+  color: #122e23;
+  padding: 0 max(6vw, (100vw - 1330px)/2);
+  line-height: 1.55;
+  font-size: clamp(16px, 1.2vw, 20px);
+}
+.resume header,
+.turns {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.resume header {
+  padding: 25px 0;
+  border-bottom: 1px solid #153d2d35;
+}
+.resume small,
+.resume header a {
+  font:
+    650 13px/1.4 Tight,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.resume h2,
+.resume h3 {
+  margin: 0;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.resume h2 {
+  font:
+    400 clamp(36px, 3.8vw, 64px)/1.1 Tight,
+    sans-serif;
+  font-weight: 760;
+  max-width: 10em;
+}
+.resume h3 {
+  font-size: clamp(22px, 2.35vw, 40px);
+  margin-bottom: 8px;
+}
+.resume .story h2 {
+  font-size: clamp(48px, 5.6vw, 90px);
+  line-height: 1;
+  letter-spacing: -0.058em;
+}
+.story h3 {
+  margin: 1.2em 0 0.5em;
+  font-size: clamp(18px, 1.5vw, 27px);
+}
+.story,
+.history,
+.technologies {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 6%;
+  padding: clamp(52px, 7vw, 110px) 0;
+  border-bottom: 1px solid #153d2d35;
+}
+.story {
+  grid-template-columns: 45% 1fr;
+}
+.resume p {
+  margin: 0.75em 0;
+  color: #3c5549;
+}
+.resume .lead {
+  font-size: clamp(23px, 2vw, 35px);
+  line-height: 1.34;
+  letter-spacing: -0.035em;
+  font-weight: 530;
+  margin-top: 0;
+  color: #112f22;
+}
+.history ol,
+.resume dl {
+  padding: 0;
+  margin: 0;
+}
+.history li {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 29% 1fr 46px;
+  gap: 3%;
+}
+.history li + li,
+.resume dl div + div {
+  margin-top: 27px;
+  border-top: 1px solid #153d2d35;
+  padding-top: 27px;
+}
+.history li span,
+.history strong {
+  display: block;
+  font-size: 0.85em;
+  line-height: 1.5;
+  margin-top: 0.42em;
+}
+.history button,
+.turns button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #14372865;
+  font-size: 21px;
+  align-self: start;
+}
+.history button:hover,
+.turns button:hover {
+  color: white;
+  background: #10563b;
+}
+.history summary {
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 650;
+}
+.history details a,
+.resume a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.resume dl div {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  gap: 3%;
+}
+.device {
+  margin: 20px 0;
+}
+.device canvas {
+  width: 100%;
+  height: clamp(245px, 40svh, 410px);
+  border-radius: 10px;
+  background: radial-gradient(ellipse at bottom, #9fcaaa, #104431);
+  touch-action: none;
+  cursor: grab;
+  display: block;
+}
+.device canvas:active {
+  cursor: grabbing;
+}
+.device canvas:focus-visible {
+  outline: 3px solid #986339;
+  outline-offset: 3px;
+}
+.device .launch {
+  border-radius: 4px;
+  padding: 11px 19px;
+  background: #123d2c;
+  color: #fff;
+  font-weight: 600;
+}
+.device output:not(:empty) {
+  display: block;
+  margin: 12px 0;
+}
+.turns {
+  margin-top: 12px;
+  font-size: 14px;
+}
+@media (max-width: 950px) {
+  .story,
+  .history,
+  .technologies {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .resume .story h2 {
+    max-width: none;
+  }
+}
+@media (max-width: 580px) {
+  .history li {
+    grid-template-columns: 1fr 45px;
+    gap: 15px;
+  }
+  .history li div:first-child {
+    grid-column: 1/-1;
+  }
+  .history li span {
+    margin-top: 2px;
+  }
+  .resume dl div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+svg.lucide {
+  width: 1.22em;
+  height: 1.22em;
+  vertical-align: middle;
+  flex: none;
+  stroke-width: 1.8;
+}
+.stage {
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  background: #0d1d10;
+  color: #fffdf5;
+}
+.desk {
+  position: absolute;
+  width: max(100.5vw, 162svh);
+  aspect-ratio: 1672/941;
+  left: 50%;
+  top: 52%;
+  translate: -49.82% -50%;
+  transform-origin: 49.82% 55.05%;
+  background: url("/studio.webp") center/100% 100% no-repeat;
+  will-change: transform;
+}
+.desk.zoomed {
+  width: var(--final-width);
+  top: var(--final-center);
+  translate: -49.82% -55.05%;
+  will-change: auto;
+}
+.desk {
+  mask-image: linear-gradient(transparent, #000 9%, #000 95%, transparent);
+}
+.stage:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    #07130b91,
+    transparent 16%,
+    transparent 84%,
+    #07130bbb
+  );
+}
+.display {
+  position: absolute;
+  left: 32.7153%;
+  top: 37.3007%;
+  width: 34.2105%;
+  height: 35.4942%;
+  border-radius: 1.5%;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #060a0b;
+}
+.title {
+  position: absolute;
+  top: 10.6%;
+  width: 85%;
+  left: 3.4%;
+  pointer-events: none;
+  z-index: 1;
+}
+h1 {
+  font:
+    400 min(9.78vw, 16.2svh)/1.07 Anton,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #fffef6;
+}
+.script {
+  font:
+    400 min(4.6vw, 7.1svh)/1 Brush,
+    cursive;
+  position: absolute;
+  left: 24%;
+  top: 87%;
+  transform: rotate(-6deg);
+  color: #f8cd85;
+  text-shadow: 0 2px 10px #14271888;
+}
+.hanger {
+  position: absolute;
+  top: -1%;
+  right: 0.2%;
+  width: min(16vw, 27svh);
+}
+.badge {
+  pointer-events: auto;
+}
+.paper {
+  cursor: pointer;
+}
+nav,
+.tools,
+.hint,
+.cases {
+  display: flex;
+  align-items: center;
+  z-index: 7;
+  position: absolute;
+}
+nav {
+  inset: 2.3svh 3.5% auto;
+  gap: clamp(22px, 3vw, 64px);
+  font-size: clamp(14px, 1.12vw, 21px);
+  font-weight: 570;
+}
+.logo {
+  font-size: 2em;
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+.logo span {
+  color: #f9c575;
+}
+nav .logo {
+  margin-right: 2vw;
+}
+nav .tag {
+  padding-block: 10px;
+  text-shadow: 0 1px 4px #0f180b80;
+}
+nav .tag:first-letter,
+.hint span:first-letter {
+  text-transform: uppercase;
+}
+.tag:hover,
+.tools button:hover,
+.hint:hover,
+.footer address a:hover {
+  color: #ffd79b;
+}
+nav .cv-tag {
+  margin-left: auto;
+  margin-right: min(9.4vw, 16svh);
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  background: #fffdf5;
+  color: #172416;
+  padding: 0.68em 1.15em;
+  border-radius: 30px;
+  text-transform: uppercase;
+  font-size: 0.88em;
+  font-weight: 700;
+  text-shadow: none;
+  transition: background 0.25s;
+}
+nav .cv-tag:hover {
+  background: #fed08d;
+}
+.tools,
+.hint {
+  bottom: max(2.4svh, env(safe-area-inset-bottom));
+  min-height: 42px;
+  gap: 12px;
+  font-weight: 560;
+  font-size: 14px;
+}
+.tools {
+  right: 3.5%;
+}
+.tools button,
+.hint,
+.cases button,
+.history button,
+.turns button,
+.up,
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.tools button {
+  height: 40px;
+  padding: 0 7px;
+}
+.tools [data-motion],
+.cases button,
+.up {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #fff7;
+  border-radius: 50%;
+}
+.hint {
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.hint svg {
+  animation: drift 1.9s ease-in-out infinite;
+}
+[data-view="studio"] .hint span:last-child,
+[data-view="work"] .hint span:first-of-type,
+.paused .lucide-pause,
+.stage:not(.paused) .lucide-play {
+  display: none;
+}
+.cases {
+  left: 50%;
+  translate: -50% 0;
+  bottom: 10%;
+  gap: 20px;
+  font: 600 14px monospace;
+  letter-spacing: 0.05em;
+  background: #09180fdb;
+  padding: 5px;
+  border-radius: 28px;
+  box-shadow: 0 6px 24px #0002;
+}
+.cases button {
+  background: #fffdf5;
+  color: #172416;
+}
+.cases button:hover,
+.up:hover {
+  background: #f9c575;
+  color: #172416;
+}
+@keyframes drift {
+  50% {
+    transform: translateY(4px);
+  }
+}
+.stage:is(.paused, .offscreen) *,
+main:has(dialog[open]) .stage * {
+  animation-play-state: paused !important;
+}
+.laptop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 75% 100%, #15352899, transparent 68%), #0b1110;
+  text-align: left;
+  font: 400 3.25cqw/1.7 monospace;
+  color: #f1fcf6;
+}
+.terminal-title,
+.readout {
+  display: flex;
+  position: absolute;
+  align-items: center;
+}
+.terminal-title {
+  inset: 0 0 auto;
+  gap: 1.4cqw;
+  padding: 2.6cqw 4.5cqw;
+  border-bottom: 1px solid #d4fbef1a;
+  color: #a2b2aa;
+  font-size: 2.5cqw;
+  background: #ffffff05;
+}
+.terminal-title i {
+  width: 1.65cqw;
+  height: 1.65cqw;
+  border-radius: 50%;
+  background: #fc826e;
+}
+.terminal-title i + i {
+  background: #ffca71;
+}
+.terminal-title i + i + i {
+  background: #7dd99f;
+}
+.terminal-title span {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+.terminal-title svg {
+  margin-left: auto;
+}
+.code {
+  position: absolute;
+  left: 6%;
+  top: 24%;
+}
+.code strong,
+.log svg,
+.readout b {
+  color: #8dffc2;
+}
+.code b {
+  color: #ecbb63;
+}
+.cursor {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.65cqw;
+  height: 3.4cqw;
+  background: #9cf8cc;
+  margin-left: 1cqw;
+  animation: blink 1.3s steps(2, end) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+.log {
+  display: block;
+  font-size: 2.65cqw;
+  color: #d6ded8;
+  visibility: hidden;
+}
+.readout {
+  inset: auto 6% 14%;
+  justify-content: space-between;
+  color: #afc4b7;
+  font-size: 2.85cqw;
+}
+.meter {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 10%;
+  height: 1.05cqw;
+  border-radius: 1cqw;
+  background: #ffffff24;
+  overflow: hidden;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: #87ffc1;
+  transform: scaleX(0);
+}
+.slide {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  padding: 5cqw;
+  gap: 3cqw;
+  color: white;
+  background: #111c1c;
+  animation: open 0.55s var(--ease);
+}
+.slide.matix {
+  background:
+    radial-gradient(ellipse at 85% 80%, #703f24, transparent 65%), #181514;
+}
+.slide > div:first-child {
+  width: 49%;
+  flex: none;
+}
+.slide small {
+  font-size: 2.1cqw;
+  letter-spacing: 0.11em;
+  font-weight: 680;
+  text-transform: uppercase;
+  color: #efba76;
+}
+.slide h2 {
+  font-size: 7.35cqw;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  margin: 1.35cqw 0 2cqw;
+}
+.slide.matix h2 {
+  font-size: 10cqw;
+}
+.slide p {
+  font-size: 2.62cqw;
+  line-height: 1.34;
+  color: #eee9df;
+  text-wrap: pretty;
+}
+.slide button,
+.slide a {
+  font-size: 2.45cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5cqw;
+  margin-top: 3.3cqw;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.slide button {
+  padding: 1.7cqw 2.2cqw;
+  border-radius: 6cqw;
+  background: #fffaf0;
+  color: #211709;
+  margin-right: 2cqw;
+}
+.slide button:hover {
+  background: #ffd498;
+}
+.slide a:hover {
+  text-decoration: underline;
+}
+.shots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+.shots img {
+  width: 100%;
+  border-radius: 1.2cqw;
+  box-shadow: 0 1cqw 3cqw #0007;
+}
+.matix .shots img {
+  width: 54%;
+  border-radius: 2cqw;
+  border: 0.26cqw solid #ffffff28;
+  transform: translateY(6%) rotate(-5deg);
+}
+.matix .shots img + img {
+  margin-left: -12%;
+  transform: translateY(-5%) rotate(5deg);
+}
+.history summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  width: fit-content;
+}
+.history summary::-webkit-details-marker {
+  display: none;
+}
+.history summary svg {
+  transition: rotate 0.3s;
+}
+.history details[open] summary svg {
+  rotate: 180deg;
+}
+.history button,
+.turns button,
+.close {
+  font-size: 17px;
+}
+.footer {
+  padding: 0 max(6vw, (100vw - 1330px)/2);
+  background: #0b271d;
+  color: #f5f4e9;
+}
+.footer .logo {
+  font-size: clamp(48px, 6vw, 88px);
+}
+.contact-row,
+.legal,
+.footer address,
+.footer address > * {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.footer address {
+  font-style: normal;
+  gap: clamp(18px, 3.5vw, 80px);
+  flex-wrap: wrap;
+}
+.footer address svg {
+  color: #f1c078;
+}
+.contact-row,
+.legal {
+  justify-content: space-between;
+}
+.contact-row {
+  padding: clamp(44px, 6vw, 94px) 0;
+}
+.up {
+  flex: none;
+  width: 46px;
+  height: 46px;
+}
+.legal {
+  border-top: 1px solid #e6f5df35;
+  padding: 27px 0 36px;
+  color: #c0d1c9;
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .contact-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 30px;
+  }
+  .footer address {
+    grid-row: 2;
+    grid-column: 1/-1;
+    align-items: start;
+    flex-direction: column;
+  }
+  .legal {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .desk {
+    width: min(227vw, 154svh);
+    top: 58%;
+    mask-image: linear-gradient(transparent, #000 22%, #000 90%, transparent);
+  }
+  .title {
+    top: 14%;
+    left: 4%;
+  }
+  h1 {
+    font-size: 10.1vw;
+  }
+  .script {
+    font-size: 6.4vw;
+    left: 15%;
+    top: 95%;
+  }
+  .hanger {
+    width: 21vw;
+    top: 0;
+  }
+  .cases {
+    bottom: 17%;
+  }
+  nav {
+    gap: 3vw;
+  }
+  nav .logo {
+    margin-right: 0;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .desk {
+    top: 60%;
+    width: min(228vw, 148svh);
+  }
+  .title {
+    top: 13%;
+    left: 6%;
+  }
+  h1 {
+    white-space: normal;
+    max-width: 6.5em;
+    font-size: min(13.9vw, 8.8svh);
+    text-wrap: balance;
+  }
+  .script {
+    font-size: min(8.9vw, 5svh);
+    top: 97%;
+    left: 19%;
+  }
+  .hanger {
+    width: 27vw;
+    top: -1%;
+    right: 0;
+  }
+  .tools {
+    right: 4%;
+  }
+  .hint {
+    left: 5%;
+    translate: none;
+    letter-spacing: 0;
+  }
+  .cases {
+    bottom: 16%;
+  }
+}
+@media (max-width: 580px) {
+  nav {
+    font-size: 12px;
+    gap: 3.3vw;
+  }
+  nav .cv-tag {
+    padding: 10px;
+    margin-right: 18vw;
+  }
+  .tools,
+  .hint {
+    font-size: 13px;
+    gap: 4px;
+  }
+  nav .logo {
+    font-size: 1.86em;
+  }
+  nav .contact-tag {
+    display: none;
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 6/5) {
+  nav {
+    top: 2%;
+    font-size: 12px;
+  }
+  .title {
+    top: 14%;
+  }
+  h1 {
+    font-size: 13svh;
+  }
+  .script {
+    font-size: 6svh;
+  }
+  .tools,
+  .hint {
+    bottom: 1%;
+    font-size: 12px;
+  }
+  .cases {
+    bottom: 3%;
+    left: 4%;
+    translate: none;
+  }
+  .hanger {
+    right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-motion] {
+    display: none !important;
+  }
+  .track {
+    height: 200svh;
+  }
+}
+
+.cases {
+  width: max-content;
+}
+.mobile-intro {
+  display: none;
+}
+@media (max-aspect-ratio: 4/5) {
+  nav .cv-tag {
+    margin-right: 16vw;
+  }
+  .hanger {
+    top: 0;
+  }
+  .cases {
+    bottom: 14%;
+  }
+  .terminal-title {
+    font-size: 3.3cqw;
+  }
+  .code {
+    font-size: 3.9cqw;
+  }
+  .log {
+    font-size: 3.2cqw;
+  }
+  .readout {
+    font-size: 3.5cqw;
+    bottom: 12%;
+  }
+  .meter {
+    bottom: 8%;
+  }
+}
+@media (max-aspect-ratio: 3/5) and (max-width: 600px) {
+  .mobile-intro {
+    display: block;
+    position: absolute;
+    top: clamp(61px, 12svh, 145px);
+    left: 6%;
+    width: 88%;
+    text-align: center;
+    text-wrap: balance;
+    animation: open 0.6s var(--ease);
+  }
+  .mobile-intro strong {
+    font-size: clamp(11px, 3.3vw, 17px);
+    color: #f2ca8c;
+  }
+  .mobile-intro p {
+    margin: 9px 0 0;
+    line-height: 1.35;
+    font-size: clamp(14px, 4.2vw, 22px);
+  }
+  .slide p {
+    display: none;
+  }
+  .slide h2,
+  .slide.matix h2 {
+    font-size: 9cqw;
+  }
+  .slide small {
+    font-size: 2.7cqw;
+  }
+  .slide button,
+  .slide a {
+    font-size: 3.4cqw;
+    display: flex;
+    width: max-content;
+    padding: 1.6cqw 2cqw;
+  }
+  .slide a {
+    margin-top: 1cqw;
+  }
+}
+@media (max-height: 660px) and (max-aspect-ratio: 3/5) {
+  .mobile-intro {
+    top: 10.5svh;
+  }
+  .mobile-intro p {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+}
+@media (max-width: 360px) {
+  nav {
+    gap: 2.4vw;
+  }
+  nav .cv-tag {
+    padding: 8px;
+    font-size: 10px;
+  }
+}
+</style></head><body><main id="top" data-viewer="/viewer.js"><a class="skip" href="#resume">hồ sơ<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a><div class="track"><div class="stage" data-view="studio"><div class="desk"><div class="display"><button class="laptop" data-work="" aria-label="Cuộn để mở Matix"><span class="terminal-title"><i></i><i></i><i></i><span>matix — terminal</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></span><span class="code"><span><strong>~/matix</strong> <b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></b> <!-- -->npm run build<span class="cursor"></span></span><span class="log"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> src/app/index.tsx</span><span class="log"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> assets/android</span><span class="log"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Matix · Android</span></span><span class="readout"><span data-states="Chuẩn bị|Nạp giao diện|Biên dịch|Hoàn tất">Chuẩn bị</span><b>0%</b></span><span class="meter"><span></span></span></button><article class="slide matix" hidden=""><div><small><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> 100% · <!-- -->Dự án tiêu biểu</small><h2>Matix</h2><p>Ứng dụng giúp người dùng xây dựng thói quen, duy trì tập trung và quản lý kỷ luật cá nhân.</p><button data-panel="matix">Xem chi tiết<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="https://play.google.com/store/apps/details?id=vn.ntmcpn.matix">Google Play<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/matix-plan.webp" alt="Matix" loading="lazy" decoding="async"/><img src="/matix.webp" alt="Matix" loading="lazy" decoding="async"/></div></article><article class="slide vertex" hidden=""><div><small>E-commerce platform</small><h2>Vertex</h2><p>Nền tảng thương mại điện tử đa dịch vụ cho quy trình mua sắm và quản trị cửa hàng.</p><button data-panel="vertex">Xem chi tiết<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="https://vertex.ntmanh.io.vn">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/vertex.webp" alt="Vertex" loading="lazy" decoding="async"/></div></article><article class="slide ntm" hidden=""><div><small>Personal website</small><h2>NTM Portfolio</h2><p>Website cá nhân ghi lại các sản phẩm, quyết định kỹ thuật và quá trình học tập của tôi.</p><button data-panel="ntm">Xem chi tiết<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="#top" data-home="">về studio<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/ntm.webp" alt="NTM Portfolio" loading="lazy" decoding="async"/></div></article><article class="slide adam" hidden=""><div><small>E-commerce website</small><h2>Adam Store</h2><p>Giao diện mua sắm và quản lý tài khoản khách hàng cho một website thời trang.</p><button data-panel="adam">Xem chi tiết<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="https://fe-adam-store.vercel.app">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/adam.webp" alt="Adam Store" loading="lazy" decoding="async"/></div></article></div></div><div class="title"><h1 aria-label="Nguyễn Thành Mạnh">NGUYEN THANH MANH</h1><div class="script">Product Builder</div></div><div class="hanger"><button class="badge" data-panel="profile" aria-label="hồ sơ · Nguyễn Thành Mạnh"><span class="paper"><span class="id-header">NTM<span>.</span><small>2026</small></span><span class="id-name">Nguyễn Thành Mạnh</span><span class="id-role">FULL-STACK &amp; MOBILE</span><span class="barcode"></span><span class="id-mail">ntmanh@ntmanh.io.vn</span></span></button></div><nav aria-label="Portfolio"><a class="logo" href="#top" data-home="" aria-label="về studio">NTM<span>.</span></a><a class="tag" href="#experience" data-work="">dự án</a><a class="tag" href="#resume">hồ sơ</a><a class="tag contact-tag" href="mailto:ntmanh@ntmanh.io.vn" data-panel="contact">liên hệ</a><a class="tag cv-tag" href="/nguyen-thanh-manh-cv.pdf" download="Nguyen-Thanh-Manh-CV.pdf">tải CV<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></a></nav><button class="hint" data-work=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg><span>Cuộn để mở Matix</span><span>hồ sơ</span></button><div class="tools"><button data-panel="language" aria-label="Ngôn ngữ"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>VI</button><button data-motion="" data-pause="Dừng chuyển động" data-play="Bật chuyển động" aria-label="Dừng chuyển động"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"></rect><rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button></div><div class="mobile-intro" hidden=""><strong>Solo Full-stack &amp; Mobile Developer</strong><p>Ứng dụng giúp người dùng xây dựng thói quen, duy trì tập trung và quản lý kỷ luật cá nhân.</p></div><div class="mobile-intro" hidden=""><strong>Team Lead · Full-stack Developer</strong><p>Nền tảng thương mại điện tử đa dịch vụ cho quy trình mua sắm và quản trị cửa hàng.</p></div><div class="mobile-intro" hidden=""><strong>Independent Developer</strong><p>Website cá nhân ghi lại các sản phẩm, quyết định kỹ thuật và quá trình học tập của tôi.</p></div><div class="mobile-intro" hidden=""><strong>Front-end Developer · Team Project</strong><p>Giao diện mua sắm và quản lý tài khoản khách hàng cho một website thời trang.</p></div><section class="cases" aria-label="dự án" hidden=""><button class="prev" aria-label="dự án trước"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span aria-live="polite">01 / 04</span><button class="next" aria-label="dự án sau"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></section><dialog id="matix" aria-labelledby="matix-title"><small>2026 —<!-- --> Hiện tại</small><h2 id="matix-title">Matix</h2><strong>Solo Full-stack &amp; Mobile Developer</strong><div class="device" data-object="Phone" data-model="/devices.glb" data-image="/matix.webp" data-loading="Đang tải mô hình…" data-error="Không thể mở 3D trên thiết bị này."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Xem 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Sang trái" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Kéo để xoay</span><button aria-label="Sang phải" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Tôi thiết kế giao diện, xây dựng backend và phát hành ứng dụng lên Google Play. Adaptive Discipline điều chỉnh mức kỷ luật theo tiến độ của người dùng. Phần native Android kết hợp báo thức toàn màn hình và Accessibility Service để hạn chế ứng dụng gây xao nhãng.</p><p class="stack">React Native · Expo · TypeScript · Express.js · MongoDB · SQLite · Android Native APIs</p><a href="https://play.google.com/store/apps/details?id=vn.ntmcpn.matix">Google Play<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Đóng"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="vertex" aria-labelledby="vertex-title"><small>15.10 — 26.12.2025</small><h2 id="vertex-title">Vertex</h2><strong>Team Lead · Full-stack Developer</strong><div class="device" data-object="Laptop" data-model="/devices.glb" data-image="/vertex.webp" data-loading="Đang tải mô hình…" data-error="Không thể mở 3D trên thiết bị này."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Xem 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Sang trái" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Kéo để xoay</span><button aria-label="Sang phải" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Tôi dẫn dắt nhóm, phân chia công việc và tích hợp các dịch vụ thanh toán, vận chuyển qua YARP và gRPC. Tôi phát triển giao diện sản phẩm, giỏ hàng, thanh toán, dashboard quản trị và tính năng trò chuyện, thông báo qua SignalR.</p><p class="stack">Next.js · .NET 9 · YARP · gRPC · SignalR</p><a href="https://vertex.ntmanh.io.vn">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Đóng"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="ntm" aria-labelledby="ntm-title"><small>12.2025 —<!-- --> Hiện tại</small><h2 id="ntm-title">NTM Portfolio</h2><strong>Independent Developer</strong><div class="device" data-object="Laptop" data-model="/devices.glb" data-image="/ntm.webp" data-loading="Đang tải mô hình…" data-error="Không thể mở 3D trên thiết bị này."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Xem 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Sang trái" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Kéo để xoay</span><button aria-label="Sang phải" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Tôi thiết kế giao diện responsive, tổ chức nội dung theo từng dự án và triển khai website trên Vercel với tên miền riêng. Phiên bản này trình bày CV bằng HTML tĩnh với chuyển cảnh từ studio vào từng dự án trên laptop.</p><p class="stack">Next.js · TypeScript · Vercel</p><a href="#top" data-home="">về studio<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Đóng"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="adam" aria-labelledby="adam-title"><small>27.07 — 28.08.2025</small><h2 id="adam-title">Adam Store</h2><strong>Front-end Developer · Team Project</strong><div class="device" data-object="Laptop" data-model="/devices.glb" data-image="/adam.webp" data-loading="Đang tải mô hình…" data-error="Không thể mở 3D trên thiết bị này."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Xem 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Sang trái" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Kéo để xoay</span><button aria-label="Sang phải" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Trong dự án nhóm, tôi xây dựng các trang theo dõi trạng thái đơn hàng, đánh giá sản phẩm sau khi nhận hàng, chỉnh sửa hồ sơ và quản lý địa chỉ giao hàng. Tôi phối hợp với các thành viên để tích hợp những luồng này vào website.</p><p class="stack">Next.js · React</p><a href="https://fe-adam-store.vercel.app">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Đóng"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog></div></div><section id="resume" class="resume" aria-labelledby="resume-title"><header><small>Đà Nẵng, Việt Nam</small><a href="/nguyen-thanh-manh-cv.pdf" download="">tải CV<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></a></header><div class="story"><div><h2 id="resume-title">Nguyễn Thành Mạnh</h2><h3>Full-stack &amp; Mobile Developer</h3><small>Independent Product Builder</small></div><div><p class="lead">Tôi xây dựng ứng dụng di động và hệ thống web, từ bản phác thảo đầu tiên đến khi sản phẩm tới tay người dùng.</p><p>Tôi muốn làm việc trong một đội ngũ kỹ thuật để rèn tư duy hệ thống, viết code tốt hơn và học cách cùng nhau vận hành sản phẩm. Tôi đặc biệt quan tâm đến kiến trúc phần mềm, trải nghiệm người dùng và hiệu năng.</p></div></div><div class="history" id="experience"><h2>Quá trình phát triển</h2><ol><li><div><small>2026 —<!-- --> Hiện tại</small><span>Đã phát hành trên Google Play</span></div><div><h3>Matix</h3><strong>Solo Full-stack &amp; Mobile Developer</strong><p>Ứng dụng giúp người dùng xây dựng thói quen, duy trì tập trung và quản lý kỷ luật cá nhân.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>Xem dự án</summary><p>Tôi thiết kế giao diện, xây dựng backend và phát hành ứng dụng lên Google Play. Adaptive Discipline điều chỉnh mức kỷ luật theo tiến độ của người dùng. Phần native Android kết hợp báo thức toàn màn hình và Accessibility Service để hạn chế ứng dụng gây xao nhãng.</p><p>React Native · Expo · TypeScript · Express.js · MongoDB · SQLite · Android Native APIs</p><a href="https://play.google.com/store/apps/details?id=vn.ntmcpn.matix">Google Play<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="matix" aria-label="Xem chi tiết · Matix"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>12.2025 —<!-- --> Hiện tại</small><span>Dự án cá nhân</span></div><div><h3>NTM Portfolio</h3><strong>Independent Developer</strong><p>Website cá nhân ghi lại các sản phẩm, quyết định kỹ thuật và quá trình học tập của tôi.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>Xem dự án</summary><p>Tôi thiết kế giao diện responsive, tổ chức nội dung theo từng dự án và triển khai website trên Vercel với tên miền riêng. Phiên bản này trình bày CV bằng HTML tĩnh với chuyển cảnh từ studio vào từng dự án trên laptop.</p><p>Next.js · TypeScript · Vercel</p><a href="#top" data-home="">về studio<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="ntm" aria-label="Xem chi tiết · NTM Portfolio"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>15.10 — 26.12.2025</small><span>Dự án nhóm</span></div><div><h3>Vertex</h3><strong>Team Lead · Full-stack Developer</strong><p>Nền tảng thương mại điện tử đa dịch vụ cho quy trình mua sắm và quản trị cửa hàng.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>Xem dự án</summary><p>Tôi dẫn dắt nhóm, phân chia công việc và tích hợp các dịch vụ thanh toán, vận chuyển qua YARP và gRPC. Tôi phát triển giao diện sản phẩm, giỏ hàng, thanh toán, dashboard quản trị và tính năng trò chuyện, thông báo qua SignalR.</p><p>Next.js · .NET 9 · YARP · gRPC · SignalR</p><a href="https://vertex.ntmanh.io.vn">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="vertex" aria-label="Xem chi tiết · Vertex"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>27.07 — 28.08.2025</small><span>Dự án nhóm</span></div><div><h3>Adam Store</h3><strong>Front-end Developer · Team Project</strong><p>Giao diện mua sắm và quản lý tài khoản khách hàng cho một website thời trang.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>Xem dự án</summary><p>Trong dự án nhóm, tôi xây dựng các trang theo dõi trạng thái đơn hàng, đánh giá sản phẩm sau khi nhận hàng, chỉnh sửa hồ sơ và quản lý địa chỉ giao hàng. Tôi phối hợp với các thành viên để tích hợp những luồng này vào website.</p><p>Next.js · React</p><a href="https://fe-adam-store.vercel.app">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="adam" aria-label="Xem chi tiết · Adam Store"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>2023 — <!-- -->Hiện tại</small><span>Học vấn</span></div><div><h3>Trường Đại học Sư phạm Kỹ thuật</h3><p>Công nghệ thông tin<!-- --> · GPA 3.2/4.00</p></div></li></ol></div><div class="technologies"><h2>Kỹ năng</h2><dl><div><dt>Front-end</dt><dd>React, Next.js, Redux, SCSS, HTML, CSS</dd></div><div><dt>Back-end</dt><dd>Express.js, .NET, Microservices, gRPC, Redis</dd></div><div><dt>Mobile</dt><dd>React Native, Expo, Android Native APIs</dd></div><div><dt>Data</dt><dd>SQL Server, MongoDB, SQLite</dd></div><div><dt>Languages</dt><dd>TypeScript, JavaScript, Java, C#, C, SQL</dd></div><div><dt>Tools</dt><dd>Git, GitHub, Linux, Vercel, Google Play Console</dd></div></dl></div></section><footer class="footer" id="contact-info"><div class="contact-row"><a class="logo" href="#top" data-home="" aria-label="về studio">NTM<span>.</span></a><address><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Đà Nẵng, Việt Nam</span><a href="mailto:ntmanh@ntmanh.io.vn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>ntmanh@ntmanh.io.vn</a></address><a class="up" href="#top" aria-label="về studio" data-home=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></div><div class="legal"><span>© 2026 Copyright by Nguyen Thanh Manh</span><span>Full-stack &amp; Mobile Developer</span></div></footer><dialog id="profile" aria-labelledby="person"><small>INDEPENDENT PRODUCT BUILDER</small><h2 id="person">Nguyễn Thành Mạnh</h2><strong>Full-stack &amp; Mobile Developer</strong><div class="device" data-object="Badge" data-model="/devices.glb" data-loading="Đang tải mô hình…" data-error="Không thể mở 3D trên thiết bị này."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Xem 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Sang trái" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Kéo để xoay</span><button aria-label="Sang phải" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Tôi xây dựng ứng dụng di động và hệ thống web, từ bản phác thảo đầu tiên đến khi sản phẩm tới tay người dùng.</p><p>Tôi muốn làm việc trong một đội ngũ kỹ thuật để rèn tư duy hệ thống, viết code tốt hơn và học cách cùng nhau vận hành sản phẩm. Tôi đặc biệt quan tâm đến kiến trúc phần mềm, trải nghiệm người dùng và hiệu năng.</p><h3>Học vấn</h3><p>2023 — <!-- -->Hiện tại<!-- --> · <!-- -->Trường Đại học Sư phạm Kỹ thuật<br/>Công nghệ thông tin<!-- --> · GPA 3.2/4.00</p><h3>Kỹ năng</h3><dl><div><dt>Front-end</dt><dd>React, Next.js, Redux, SCSS, HTML, CSS</dd></div><div><dt>Back-end</dt><dd>Express.js, .NET, Microservices, gRPC, Redis</dd></div><div><dt>Mobile</dt><dd>React Native, Expo, Android Native APIs</dd></div><div><dt>Data</dt><dd>SQL Server, MongoDB, SQLite</dd></div><div><dt>Languages</dt><dd>TypeScript, JavaScript, Java, C#, C, SQL</dd></div><div><dt>Tools</dt><dd>Git, GitHub, Linux, Vercel, Google Play Console</dd></div></dl><a href="mailto:ntmanh@ntmanh.io.vn">ntmanh@ntmanh.io.vn<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Đóng"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="contact" aria-labelledby="mail"><small>Nguyễn Thành Mạnh<!-- --> / <!-- -->Đà Nẵng, Việt Nam</small><h2 id="mail">Cùng làm việc.</h2><a href="mailto:ntmanh@ntmanh.io.vn">ntmanh@ntmanh.io.vn<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Đóng"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="language" aria-label="Ngôn ngữ"><a href="/vi/" lang="vi">Tiếng Việt</a><a href="/en/" lang="en">English</a><a href="/ru/" lang="ru">Русский</a><button class="close" aria-label="Đóng"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><noscript><style>.track{height:100svh}.tools,.hanger,.hint,.display,.history button{display:none}</style></noscript><script>(() => {
+  const root = document.getElementById("top");
+  const find = (selector) => root.querySelector(selector);
+  const all = (selector) => Array.from(root.querySelectorAll(selector));
+  const stage = find(".stage"),
+    track = find(".track"),
+    desk = find(".desk");
+  const intros = all(".mobile-intro");
+  const slides = all(".slide"),
+    cases = find(".cases");
+  const laptop = find(".laptop"),
+    badge = find(".badge");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = find("[data-motion]");
+  const readout = find(".readout b"),
+    status = find("[data-states]");
+  const states = status.dataset.states.split("|"),
+    logs = all(".log");
+  const meter = find(".meter span"),
+    title = find(".title"),
+    hanger = find(".hanger");
+  let index = -1,
+    distance,
+    zoom,
+    shift,
+    frame = 0,
+    last = -1;
+  const clamp = (n) => Math.min(1, Math.max(0, n));
+  const pad = (n) => String(n).padStart(2, "0");
+  function show(n) {
+    if (n === index) return;
+    const hadFocus =
+      document.activeElement === laptop ||
+      slides[index]?.contains(document.activeElement);
+    index = n;
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== n;
+      intros[i].hidden = slide.hidden;
+    });
+
+    cases.hidden = n < 0;
+    laptop.hidden = n >= 0;
+    stage.dataset.view = n < 0 ? "studio" : "work";
+    if (n >= 0)
+      find(".cases span").textContent = pad(n + 1) + " / " + pad(slides.length);
+    if (hadFocus)
+      (n < 0 ? laptop : slides[n].querySelector("button")).focus({
+        preventScroll: true,
+      });
+  }
+  // Keep the projected screen and the desk on the same plane throughout the push-in.
+  function paint() {
+    frame = 0;
+    const progress = clamp(window.scrollY / distance);
+    if (progress === last) return;
+    last = progress;
+    const t = reduced.matches
+      ? Number(progress === 1)
+      : progress * progress * (3 - 2 * progress);
+    desk.classList.toggle("zoomed", t === 1);
+    desk.style.transform =
+      t === 1
+        ? "none"
+        : "translate3d(0," +
+          shift * t +
+          "px,0) scale(" +
+          (1 + (zoom - 1) * t) +
+          ")";
+    const fade = clamp(t * 3);
+    hanger.style.opacity = 1 - fade;
+    title.style.opacity = 1 - fade;
+    title.style.translate = "0 " + -fade * 25 + "%";
+    hanger.style.translate = "0 " + -fade * 110 + "%";
+    hanger.inert = fade === 1;
+    const pct = Math.floor(progress * 100);
+    readout.textContent = pct + "%";
+    meter.style.transform = "scaleX(" + progress + ")";
+    status.textContent =
+      states[pct === 100 ? 3 : pct >= 55 ? 2 : pct > 0 ? 1 : 0];
+    logs.forEach((line, i) => {
+      line.style.visibility = pct >= [18, 48, 80][i] ? "visible" : "hidden";
+    });
+    if (progress > 0.1)
+      slides[0].querySelectorAll("img[loading=lazy]").forEach((img) => {
+        img.loading = "eager";
+      });
+    if (progress === 1 && index < 0) show(0);
+    if (progress < 1 && index >= 0) show(-1);
+  }
+  function resize() {
+    const w = stage.clientWidth,
+      h = stage.clientHeight;
+    desk.classList.remove("zoomed");
+    const width = desk.offsetWidth,
+      screen = width * (572 / 1672);
+    distance = Math.max(1, (track.offsetHeight - h) * 0.6);
+    zoom = Math.max(1, Math.min(w * 0.91, h * 1.15) / screen);
+    const center = h * (w / h < 0.8 ? 0.46 : 0.465);
+    shift = center - (desk.offsetTop + desk.offsetHeight * (518 / 941 - 0.5));
+    desk.style.setProperty("--final-width", width * zoom + "px");
+    desk.style.setProperty("--final-center", center + "px");
+    last = -1;
+    paint();
+  }
+  function go(top) {
+    window.scrollTo({ top, behavior: reduced.matches ? "instant" : "smooth" });
+  }
+  const home = () => go(0);
+  const work = () => {
+    if (index > 0) show(0);
+    go(Math.ceil(distance) + 1);
+  };
+  const next = () => (index < 0 ? work() : show((index + 1) % slides.length));
+  const back = () =>
+    index < 0 ? home() : show((index + slides.length - 1) % slides.length);
+  find(".next").onclick = next;
+  find(".prev").onclick = back;
+  all("[data-home]").forEach(
+    (el) =>
+      (el.onclick = (e) => {
+        e.preventDefault();
+        el.closest("dialog")?.close();
+        home();
+      }),
+  );
+  all("[data-work]").forEach(
+    (el) =>
+      (el.onclick = (e) => {
+        e.preventDefault();
+        if (el.classList.contains("hint") && index >= 0) go(track.offsetHeight);
+        else work();
+      }),
+  );
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    },
+    { passive: true },
+  );
+  window.addEventListener("resize", resize);
+  reduced.addEventListener("change", resize);
+  resize();
+  all("[data-panel]").forEach(
+    (el) =>
+      (el.onclick = (e) => {
+        e.preventDefault();
+        const dialog = document.getElementById(el.dataset.panel);
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        if (el === badge) dialog.querySelector(".launch").click();
+      }),
+  );
+  all("dialog").forEach((panel) => {
+    panel.querySelector(".close").onclick = () => panel.close();
+    panel.onclick = (e) => {
+      const rect = panel.getBoundingClientRect();
+      if (
+        e.target === panel &&
+        (e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom)
+      )
+        panel.close();
+    };
+  });
+  all(".device").forEach((widget) => {
+    const launch = widget.querySelector(".launch");
+    const status = widget.querySelector("output");
+    const turns = widget.querySelector(".turns");
+    const panel = widget.closest("dialog");
+    launch.onclick = async () => {
+      if (launch.hidden) return;
+      const request = new AbortController();
+      launch.hidden = true;
+      status.textContent = widget.dataset.loading;
+      const canvas = document.createElement("canvas");
+      canvas.tabIndex = 0;
+      canvas.ariaLabel = turns.querySelector("span").textContent;
+      widget.prepend(canvas);
+      function close() {
+        request.abort();
+        canvas.remove();
+        turns.hidden = true;
+        launch.hidden = false;
+        status.textContent = "";
+      }
+      panel.addEventListener("close", close, { once: true });
+      function fail() {
+        if (request.signal.aborted) return;
+        close();
+        status.textContent = widget.dataset.error;
+      }
+      try {
+        const viewer = await import(root.dataset.viewer);
+        if (request.signal.aborted) return;
+        await viewer.present(canvas, panel, request.signal, fail);
+        if (request.signal.aborted) return;
+        status.textContent = "";
+        turns.hidden = false;
+        canvas.focus({ preventScroll: true });
+      } catch {
+        fail();
+      }
+    };
+  });
+  motion.onclick = () => {
+    const paused = stage.classList.toggle("paused");
+    motion.ariaLabel = paused ? motion.dataset.play : motion.dataset.pause;
+    motion.setAttribute("aria-pressed", String(paused));
+  };
+  find(".paper").onpointerenter = () => {
+    if (!reduced.matches && !stage.classList.contains("paused")) {
+      badge.animate(
+        [
+          { rotate: "0deg" },
+          { rotate: "-6deg" },
+          { rotate: "4deg" },
+          { rotate: "-2deg" },
+          { rotate: "0deg" },
+        ],
+        { duration: 1650, easing: "ease-out" },
+      );
+    }
+  };
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      stage.classList.toggle("offscreen", !entry.isIntersecting);
+    }).observe(stage);
+  }
+  window.addEventListener("keydown", (e) => {
+    if (
+      find("dialog[open]") ||
+      e.ctrlKey ||
+      e.altKey ||
+      e.metaKey ||
+      e.repeat ||
+      stage.getBoundingClientRect().bottom < innerHeight * 0.5
+    )
+      return;
+    if (e.key === "ArrowRight") next();
+    if (e.key === "ArrowLeft") back();
+    if (e.key === "Escape") home();
+  });
+  let start;
+  stage.addEventListener(
+    "touchstart",
+    (e) => {
+      start =
+        e.touches.length === 1 && !find("dialog[open]") ? e.touches[0] : null;
+    },
+    { passive: true },
+  );
+  stage.addEventListener(
+    "touchend",
+    (e) => {
+      if (!start || find("dialog[open]")) return;
+      const dx = start.clientX - e.changedTouches[0].clientX,
+        dy = start.clientY - e.changedTouches[0].clientY;
+      start = null;
+      if (Math.abs(dy) >= Math.abs(dx)) return;
+      const delta = dx;
+      if (Math.abs(delta) < 40) return;
+      if (e.cancelable) e.preventDefault();
+      if (delta > 0) next();
+      else back();
+    },
+    { passive: false },
+  );
+})();
+</script></main></body></html>
