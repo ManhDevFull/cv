@@ -54,7 +54,7 @@ body:has(dialog[open]) {
   transform: none;
 }
 .track {
-  height: 280svh;
+  height: 327svh;
 }
 .stage {
   height: 100svh;
@@ -487,23 +487,26 @@ svg.lucide {
 }
 .desk {
   position: absolute;
-  width: max(100.5vw, 162svh);
-  aspect-ratio: 1672/941;
+  top: 0;
   left: 50%;
-  top: 52%;
-  translate: -49.82% -50%;
-  transform-origin: 49.82% 55.05%;
-  background: url("/studio.webp") center/100% 100% no-repeat;
-  will-change: transform;
+  width: min(100vw, 166svh);
+  aspect-ratio: 8/5;
+  transform: translate(-50%, calc(-50% + 50svh));
+  background: url("/studio.webp") center/cover no-repeat;
+  mask-image:
+    linear-gradient(90deg, transparent, black 6%, black 94%, transparent),
+    linear-gradient(transparent, black 9%, black 94%, transparent);
+  mask-composite: intersect;
+}
+.move {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 .desk.zoomed {
-  width: var(--final-width);
-  top: var(--final-center);
-  translate: -49.82% -55.05%;
-  will-change: auto;
-}
-.desk {
-  mask-image: linear-gradient(transparent, #000 9%, #000 95%, transparent);
+  background-image: url("/studio-front.webp");
 }
 .stage:after {
   content: "";
@@ -511,22 +514,24 @@ svg.lucide {
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
-    #07130b91,
-    transparent 16%,
-    transparent 84%,
-    #07130bbb
+    #06140dcc,
+    transparent 21%,
+    transparent 82%,
+    #061109db
   );
 }
 .display {
   position: absolute;
-  left: 32.7153%;
-  top: 37.3007%;
-  width: 34.2105%;
-  height: 35.4942%;
-  border-radius: 1.5%;
+  width: 69.11084%;
+  height: 66.88578%;
+  transform-origin: 0 0;
+  border-radius: 0.45%;
   overflow: hidden;
   container-type: inline-size;
-  background: #060a0b;
+  background: #080a09;
+}
+.display:not([style]) {
+  visibility: hidden;
 }
 .title {
   position: absolute;
@@ -538,7 +543,7 @@ svg.lucide {
 }
 h1 {
   font:
-    400 min(9.78vw, 16.2svh)/1.07 Anton,
+    400 min(9.78vw, 15.6svh)/1.07 Anton,
     Impact,
     sans-serif;
   letter-spacing: -0.02em;
@@ -550,8 +555,8 @@ h1 {
     400 min(4.6vw, 7.1svh)/1 Brush,
     cursive;
   position: absolute;
-  left: 24%;
-  top: 87%;
+  left: 11%;
+  top: 80%;
   transform: rotate(-6deg);
   color: #f8cd85;
   text-shadow: 0 2px 10px #14271888;
@@ -704,8 +709,8 @@ nav .cv-tag:hover {
     transform: translateY(4px);
   }
 }
-.stage:is(.paused, .offscreen) *,
-main:has(dialog[open]) .stage * {
+.stage:is(.paused, .offscreen) :is(.cursor, .hint svg, .badge),
+main:has(dialog[open]) .stage :is(.cursor, .hint svg, .badge) {
   animation-play-state: paused !important;
 }
 .laptop {
@@ -727,10 +732,10 @@ main:has(dialog[open]) .stage * {
 .terminal-title {
   inset: 0 0 auto;
   gap: 1.4cqw;
-  padding: 2.6cqw 4.5cqw;
+  padding: 1.6cqw 4cqw;
   border-bottom: 1px solid #d4fbef1a;
   color: #a2b2aa;
-  font-size: 2.5cqw;
+  font-size: 2.15cqw;
   background: #ffffff05;
 }
 .terminal-title i {
@@ -756,7 +761,14 @@ main:has(dialog[open]) .stage * {
 .code {
   position: absolute;
   left: 6%;
-  top: 24%;
+  top: 15%;
+  font: 500 2.55cqw/1.4 monospace;
+  white-space: nowrap;
+}
+.code .command {
+  display: block;
+  margin-bottom: 0.7cqw;
+  font-size: 3.15cqw;
 }
 .code strong,
 .log svg,
@@ -780,24 +792,36 @@ main:has(dialog[open]) .stage * {
     opacity: 0.15;
   }
 }
+.log em {
+  font-style: normal;
+  color: #c09cff;
+}
+.log b {
+  color: #f7bd79;
+  font-weight: 500;
+}
+.log[data-at="10"] {
+  color: #88a697;
+}
 .log {
   display: block;
-  font-size: 2.65cqw;
+  font-size: 2.28cqw;
+  line-height: 1.48;
   color: #d6ded8;
   visibility: hidden;
 }
 .readout {
-  inset: auto 6% 14%;
+  inset: auto 6% 10.2%;
   justify-content: space-between;
   color: #afc4b7;
-  font-size: 2.85cqw;
+  font-size: 2.15cqw;
 }
 .meter {
   position: absolute;
   left: 6%;
   right: 6%;
-  bottom: 10%;
-  height: 1.05cqw;
+  bottom: 6%;
+  height: 0.8cqw;
   border-radius: 1cqw;
   background: #ffffff24;
   overflow: hidden;
@@ -820,10 +844,6 @@ main:has(dialog[open]) .stage * {
   background: #111c1c;
   animation: open 0.55s var(--ease);
 }
-.slide.matix {
-  background:
-    radial-gradient(ellipse at 85% 80%, #703f24, transparent 65%), #181514;
-}
 .slide > div:first-child {
   width: 49%;
   flex: none;
@@ -840,9 +860,6 @@ main:has(dialog[open]) .stage * {
   letter-spacing: -0.055em;
   line-height: 1.06;
   margin: 1.35cqw 0 2cqw;
-}
-.slide.matix h2 {
-  font-size: 10cqw;
 }
 .slide p {
   font-size: 2.62cqw;
@@ -884,16 +901,6 @@ main:has(dialog[open]) .stage * {
   width: 100%;
   border-radius: 1.2cqw;
   box-shadow: 0 1cqw 3cqw #0007;
-}
-.matix .shots img {
-  width: 54%;
-  border-radius: 2cqw;
-  border: 0.26cqw solid #ffffff28;
-  transform: translateY(6%) rotate(-5deg);
-}
-.matix .shots img + img {
-  margin-left: -12%;
-  transform: translateY(-5%) rotate(5deg);
 }
 .history summary {
   list-style: none;
@@ -977,11 +984,6 @@ main:has(dialog[open]) .stage * {
   }
 }
 @media (max-aspect-ratio: 6/5) {
-  .desk {
-    width: min(227vw, 154svh);
-    top: 58%;
-    mask-image: linear-gradient(transparent, #000 22%, #000 90%, transparent);
-  }
   .title {
     top: 14%;
     left: 4%;
@@ -1009,10 +1011,6 @@ main:has(dialog[open]) .stage * {
   }
 }
 @media (max-aspect-ratio: 4/5) {
-  .desk {
-    top: 60%;
-    width: min(228vw, 148svh);
-  }
   .title {
     top: 13%;
     left: 6%;
@@ -1112,6 +1110,7 @@ main:has(dialog[open]) .stage * {
 .cases {
   width: max-content;
 }
+.mobile-build,
 .mobile-intro {
   display: none;
 }
@@ -1125,24 +1124,29 @@ main:has(dialog[open]) .stage * {
   .cases {
     bottom: 14%;
   }
-  .terminal-title {
-    font-size: 3.3cqw;
-  }
-  .code {
-    font-size: 3.9cqw;
-  }
-  .log {
-    font-size: 3.2cqw;
-  }
-  .readout {
-    font-size: 3.5cqw;
-    bottom: 12%;
-  }
-  .meter {
-    bottom: 8%;
-  }
 }
 @media (max-aspect-ratio: 3/5) and (max-width: 600px) {
+  .mobile-build {
+    position: absolute;
+    display: block;
+    text-align: center;
+    width: 100%;
+    top: 14svh;
+    pointer-events: none;
+    font: 500 clamp(13px, 3.8vw, 17px)/1.5 monospace;
+  }
+  .mobile-build strong {
+    color: #8dffc2;
+  }
+  .mobile-build svg {
+    color: #f6cb85;
+    vertical-align: middle;
+  }
+  .mobile-build span {
+    display: block;
+    margin-top: 0.45em;
+    color: #b3c9ba;
+  }
   .mobile-intro {
     display: block;
     position: absolute;
@@ -1201,7 +1205,127 @@ main:has(dialog[open]) .stage * {
     font-size: 10px;
   }
 }
-</style></head><body><main id="top" data-viewer="/viewer.js"><a class="skip" href="#resume">профиль<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a><div class="track"><div class="stage" data-view="studio"><div class="desk"><div class="display"><button class="laptop" data-work="" aria-label="Прокрутите до Matix"><span class="terminal-title"><i></i><i></i><i></i><span>matix — terminal</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></span><span class="code"><span><strong>~/matix</strong> <b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></b> <!-- -->npm run build<span class="cursor"></span></span><span class="log"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> src/app/index.tsx</span><span class="log"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> assets/android</span><span class="log"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Matix · Android</span></span><span class="readout"><span data-states="Подготовка|Загрузка|Сборка|Готово">Подготовка</span><b>0%</b></span><span class="meter"><span></span></span></button><article class="slide matix" hidden=""><div><small><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> 100% · <!-- -->Избранный проект</small><h2>Matix</h2><p>Android-приложение для формирования привычек, концентрации и самодисциплины.</p><button data-panel="matix">Подробнее<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="https://play.google.com/store/apps/details?id=vn.ntmcpn.matix">Google Play<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/matix-plan.webp" alt="Matix" loading="lazy" decoding="async"/><img src="/matix.webp" alt="Matix" loading="lazy" decoding="async"/></div></article><article class="slide vertex" hidden=""><div><small>E-commerce platform</small><h2>Vertex</h2><p>Торговая платформа с отдельными сервисами для покупок и управления магазином.</p><button data-panel="vertex">Подробнее<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="https://vertex.ntmanh.io.vn">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/vertex.webp" alt="Vertex" loading="lazy" decoding="async"/></div></article><article class="slide ntm" hidden=""><div><small>Personal website</small><h2>NTM Portfolio</h2><p>Мой персональный сайт о проектах, технических решениях и образовании.</p><button data-panel="ntm">Подробнее<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="#top" data-home="">в студию<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/ntm.webp" alt="NTM Portfolio" loading="lazy" decoding="async"/></div></article><article class="slide adam" hidden=""><div><small>E-commerce website</small><h2>Adam Store</h2><p>Интерфейс магазина одежды с личным кабинетом и обслуживанием после покупки.</p><button data-panel="adam">Подробнее<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="https://fe-adam-store.vercel.app">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/adam.webp" alt="Adam Store" loading="lazy" decoding="async"/></div></article></div></div><div class="title"><h1 aria-label="Nguyễn Thành Mạnh">NGUYEN THANH MANH</h1><div class="script">Product Builder</div></div><div class="hanger"><button class="badge" data-panel="profile" aria-label="профиль · Nguyễn Thành Mạnh"><span class="paper"><span class="id-header">NTM<span>.</span><small>2026</small></span><span class="id-name">Nguyễn Thành Mạnh</span><span class="id-role">FULL-STACK &amp; MOBILE</span><span class="barcode"></span><span class="id-mail">ntmanh@ntmanh.io.vn</span></span></button></div><nav aria-label="Portfolio"><a class="logo" href="#top" data-home="" aria-label="в студию">NTM<span>.</span></a><a class="tag" href="#experience" data-work="">проекты</a><a class="tag" href="#resume">профиль</a><a class="tag contact-tag" href="mailto:ntmanh@ntmanh.io.vn" data-panel="contact">контакты</a><a class="tag cv-tag" href="/nguyen-thanh-manh-cv.pdf" download="Nguyen-Thanh-Manh-CV.pdf">CV<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></a></nav><button class="hint" data-work=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg><span>Прокрутите до Matix</span><span>профиль</span></button><div class="tools"><button data-panel="language" aria-label="Язык"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>RU</button><button data-motion="" data-pause="Пауза" data-play="Продолжить" aria-label="Пауза"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"></rect><rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button></div><div class="mobile-intro" hidden=""><strong>Solo Full-stack &amp; Mobile Developer</strong><p>Android-приложение для формирования привычек, концентрации и самодисциплины.</p></div><div class="mobile-intro" hidden=""><strong>Team Lead · Full-stack Developer</strong><p>Торговая платформа с отдельными сервисами для покупок и управления магазином.</p></div><div class="mobile-intro" hidden=""><strong>Independent Developer</strong><p>Мой персональный сайт о проектах, технических решениях и образовании.</p></div><div class="mobile-intro" hidden=""><strong>Front-end Developer · Team Project</strong><p>Интерфейс магазина одежды с личным кабинетом и обслуживанием после покупки.</p></div><section class="cases" aria-label="проекты" hidden=""><button class="prev" aria-label="назад"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span aria-live="polite">01 / 04</span><button class="next" aria-label="дальше"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></section><dialog id="matix" aria-labelledby="matix-title"><small>2026 —<!-- --> Сейчас</small><h2 id="matix-title">Matix</h2><strong>Solo Full-stack &amp; Mobile Developer</strong><div class="device" data-object="Phone" data-model="/devices.glb" data-image="/matix.webp" data-loading="Загрузка…" data-error="3D недоступно на этом устройстве."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Смотреть в 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Влево" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Тяните для поворота</span><button aria-label="Вправо" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Я разработал интерфейс и серверную часть и выпустил приложение в Google Play. Adaptive Discipline учитывает прогресс пользователя. На Android полноэкранные будильники и Accessibility Service помогают ограничивать отвлекающие приложения.</p><p class="stack">React Native · Expo · TypeScript · Express.js · MongoDB · SQLite · Android Native APIs</p><a href="https://play.google.com/store/apps/details?id=vn.ntmcpn.matix">Google Play<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="vertex" aria-labelledby="vertex-title"><small>15.10 — 26.12.2025</small><h2 id="vertex-title">Vertex</h2><strong>Team Lead · Full-stack Developer</strong><div class="device" data-object="Laptop" data-model="/devices.glb" data-image="/vertex.webp" data-loading="Загрузка…" data-error="3D недоступно на этом устройстве."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Смотреть в 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Влево" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Тяните для поворота</span><button aria-label="Вправо" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Я руководил командой и интеграцией сервисов оплаты и доставки через YARP и gRPC. Работал над витриной, корзиной, оформлением заказа, панелью управления, чатом и уведомлениями через SignalR.</p><p class="stack">Next.js · .NET 9 · YARP · gRPC · SignalR</p><a href="https://vertex.ntmanh.io.vn">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="ntm" aria-labelledby="ntm-title"><small>12.2025 —<!-- --> Сейчас</small><h2 id="ntm-title">NTM Portfolio</h2><strong>Independent Developer</strong><div class="device" data-object="Laptop" data-model="/devices.glb" data-image="/ntm.webp" data-loading="Загрузка…" data-error="3D недоступно на этом устройстве."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Смотреть в 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Влево" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Тяните для поворота</span><button aria-label="Вправо" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Я разработал адаптивный интерфейс, подготовил описания проектов и разместил сайт на Vercel с собственным доменом. Текущая версия включает статическое резюме и интерактивный переход к проектам на экране ноутбука.</p><p class="stack">Next.js · TypeScript · Vercel</p><a href="#top" data-home="">в студию<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="adam" aria-labelledby="adam-title"><small>27.07 — 28.08.2025</small><h2 id="adam-title">Adam Store</h2><strong>Front-end Developer · Team Project</strong><div class="device" data-object="Laptop" data-model="/devices.glb" data-image="/adam.webp" data-loading="Загрузка…" data-error="3D недоступно на этом устройстве."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Смотреть в 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Влево" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Тяните для поворота</span><button aria-label="Вправо" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Я разработал отслеживание заказов, отзывы после доставки, редактирование профиля и управление адресами. Вместе с командой интегрировал эти сценарии в магазин.</p><p class="stack">Next.js · React</p><a href="https://fe-adam-store.vercel.app">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog></div></div><section id="resume" class="resume" aria-labelledby="resume-title"><header><small>Дананг, Вьетнам</small><a href="/nguyen-thanh-manh-cv.pdf" download="">CV<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></a></header><div class="story"><div><h2 id="resume-title">Nguyễn Thành Mạnh</h2><h3>Full-stack &amp; Mobile Developer</h3><small>Independent Product Builder</small></div><div><p class="lead">Я создаю мобильные приложения и веб-системы — от первых эскизов до выпуска продукта.</p><p>Хочу работать в команде инженеров, развивать системное мышление, улучшать качество кода и учиться эксплуатации продуктов. Интересуюсь архитектурой ПО, UX и производительностью.</p></div></div><div class="history" id="experience"><h2>Опыт и образование</h2><ol><li><div><small>2026 —<!-- --> Сейчас</small><span>Опубликовано в Google Play</span></div><div><h3>Matix</h3><strong>Solo Full-stack &amp; Mobile Developer</strong><p>Android-приложение для формирования привычек, концентрации и самодисциплины.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>О проекте</summary><p>Я разработал интерфейс и серверную часть и выпустил приложение в Google Play. Adaptive Discipline учитывает прогресс пользователя. На Android полноэкранные будильники и Accessibility Service помогают ограничивать отвлекающие приложения.</p><p>React Native · Expo · TypeScript · Express.js · MongoDB · SQLite · Android Native APIs</p><a href="https://play.google.com/store/apps/details?id=vn.ntmcpn.matix">Google Play<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="matix" aria-label="Подробнее · Matix"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>12.2025 —<!-- --> Сейчас</small><span>Личный проект</span></div><div><h3>NTM Portfolio</h3><strong>Independent Developer</strong><p>Мой персональный сайт о проектах, технических решениях и образовании.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>О проекте</summary><p>Я разработал адаптивный интерфейс, подготовил описания проектов и разместил сайт на Vercel с собственным доменом. Текущая версия включает статическое резюме и интерактивный переход к проектам на экране ноутбука.</p><p>Next.js · TypeScript · Vercel</p><a href="#top" data-home="">в студию<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="ntm" aria-label="Подробнее · NTM Portfolio"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>15.10 — 26.12.2025</small><span>Командный проект</span></div><div><h3>Vertex</h3><strong>Team Lead · Full-stack Developer</strong><p>Торговая платформа с отдельными сервисами для покупок и управления магазином.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>О проекте</summary><p>Я руководил командой и интеграцией сервисов оплаты и доставки через YARP и gRPC. Работал над витриной, корзиной, оформлением заказа, панелью управления, чатом и уведомлениями через SignalR.</p><p>Next.js · .NET 9 · YARP · gRPC · SignalR</p><a href="https://vertex.ntmanh.io.vn">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="vertex" aria-label="Подробнее · Vertex"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>27.07 — 28.08.2025</small><span>Командный проект</span></div><div><h3>Adam Store</h3><strong>Front-end Developer · Team Project</strong><p>Интерфейс магазина одежды с личным кабинетом и обслуживанием после покупки.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>О проекте</summary><p>Я разработал отслеживание заказов, отзывы после доставки, редактирование профиля и управление адресами. Вместе с командой интегрировал эти сценарии в магазин.</p><p>Next.js · React</p><a href="https://fe-adam-store.vercel.app">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="adam" aria-label="Подробнее · Adam Store"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>2023 — <!-- -->Сейчас</small><span>Образование</span></div><div><h3>Университет технического образования</h3><p>Информационные технологии<!-- --> · GPA 3.2/4.00</p></div></li></ol></div><div class="technologies"><h2>Навыки</h2><dl><div><dt>Front-end</dt><dd>React, Next.js, Redux, SCSS, HTML, CSS</dd></div><div><dt>Back-end</dt><dd>Express.js, .NET, Microservices, gRPC, Redis</dd></div><div><dt>Mobile</dt><dd>React Native, Expo, Android Native APIs</dd></div><div><dt>Data</dt><dd>SQL Server, MongoDB, SQLite</dd></div><div><dt>Languages</dt><dd>TypeScript, JavaScript, Java, C#, C, SQL</dd></div><div><dt>Tools</dt><dd>Git, GitHub, Linux, Vercel, Google Play Console</dd></div></dl></div></section><footer class="footer" id="contact-info"><div class="contact-row"><a class="logo" href="#top" data-home="" aria-label="в студию">NTM<span>.</span></a><address><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Дананг, Вьетнам</span><a href="mailto:ntmanh@ntmanh.io.vn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>ntmanh@ntmanh.io.vn</a></address><a class="up" href="#top" aria-label="в студию" data-home=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></div><div class="legal"><span>© 2026 Copyright by Nguyen Thanh Manh</span><span>Full-stack &amp; Mobile Developer</span></div></footer><dialog id="profile" aria-labelledby="person"><small>INDEPENDENT PRODUCT BUILDER</small><h2 id="person">Nguyễn Thành Mạnh</h2><strong>Full-stack &amp; Mobile Developer</strong><div class="device" data-object="Badge" data-model="/devices.glb" data-loading="Загрузка…" data-error="3D недоступно на этом устройстве."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Смотреть в 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Влево" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Тяните для поворота</span><button aria-label="Вправо" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Я создаю мобильные приложения и веб-системы — от первых эскизов до выпуска продукта.</p><p>Хочу работать в команде инженеров, развивать системное мышление, улучшать качество кода и учиться эксплуатации продуктов. Интересуюсь архитектурой ПО, UX и производительностью.</p><h3>Образование</h3><p>2023 — <!-- -->Сейчас<!-- --> · <!-- -->Университет технического образования<br/>Информационные технологии<!-- --> · GPA 3.2/4.00</p><h3>Навыки</h3><dl><div><dt>Front-end</dt><dd>React, Next.js, Redux, SCSS, HTML, CSS</dd></div><div><dt>Back-end</dt><dd>Express.js, .NET, Microservices, gRPC, Redis</dd></div><div><dt>Mobile</dt><dd>React Native, Expo, Android Native APIs</dd></div><div><dt>Data</dt><dd>SQL Server, MongoDB, SQLite</dd></div><div><dt>Languages</dt><dd>TypeScript, JavaScript, Java, C#, C, SQL</dd></div><div><dt>Tools</dt><dd>Git, GitHub, Linux, Vercel, Google Play Console</dd></div></dl><a href="mailto:ntmanh@ntmanh.io.vn">ntmanh@ntmanh.io.vn<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="contact" aria-labelledby="mail"><small>Nguyễn Thành Mạnh<!-- --> / <!-- -->Дананг, Вьетнам</small><h2 id="mail">Давайте работать вместе.</h2><a href="mailto:ntmanh@ntmanh.io.vn">ntmanh@ntmanh.io.vn<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="language" aria-label="Язык"><a href="/vi/" lang="vi">Tiếng Việt</a><a href="/en/" lang="en">English</a><a href="/ru/" lang="ru">Русский</a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><noscript><style>.track{height:100svh}.tools,.hanger,.hint,.display,.history button{display:none}</style></noscript><script>(() => {
+.slide.matix {
+  padding: 0;
+  background: #090909;
+}
+.slide .landing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  gap: 0;
+  padding: 0;
+  width: 100%;
+  font-size: 2cqw;
+}
+.slide .landing:hover {
+  text-decoration: none;
+}
+.landing span {
+  width: 100%;
+  height: 7.5%;
+  display: flex;
+  align-items: center;
+  padding: 0 2cqw;
+  gap: 0.55cqw;
+  color: #87ffc1;
+  background: #1a201e;
+  font:
+    500 1.94cqw/1 Tight,
+    sans-serif;
+}
+.landing b {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  color: #eee;
+}
+.landing svg:last-child {
+  margin-left: auto;
+  color: #fff;
+}
+.landing:hover b {
+  text-decoration: underline;
+}
+.landing img {
+  width: 100%;
+  height: 92.5%;
+  object-fit: cover;
+  object-position: top;
+}
+.slide .landing:focus-visible {
+  outline-offset: -4px;
+}
+.cases .case-info {
+  width: auto;
+  border-radius: 30px;
+  font:
+    600 14px Tight,
+    sans-serif;
+  letter-spacing: 0;
+  padding: 0 15px;
+  background: #f6cb85;
+}
+.cases .case-info:hover {
+  background: #fffdf5;
+}
+@media (max-aspect-ratio: 0.85) {
+  .desk {
+    width: min(168vw, 127svh);
+    transform: translate(-50%, calc(-50% + 60.5svh));
+    mask-image: linear-gradient(transparent, black 12%, black 94%, transparent);
+  }
+}
+@media (min-aspect-ratio: 1.95) {
+  .desk {
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 17%,
+      black 83%,
+      transparent
+    );
+  }
+}
+@media (max-width: 500px) {
+  .cases {
+    gap: 10px;
+  }
+  .cases .case-info {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .slide .landing span {
+    font-size: 2.7cqw;
+  }
+  .slide:not(.matix) a {
+    display: inline-flex;
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 6/5) {
+  .cases {
+    gap: 9px;
+    left: 2%;
+    bottom: 1%;
+    padding: 3px;
+  }
+  .cases button {
+    width: 34px;
+    height: 34px;
+  }
+  .cases .case-info {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .cases span {
+    display: none;
+  }
+}
+</style></head><body><main id="top" data-viewer="/viewer.js"><a class="skip" href="#resume">профиль<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a><div class="track"><div class="stage" data-view="studio"><div class="desk" data-camera="50880,41508,59027,42201,58641,50776,50513,49781,50876,41506,59030,42200,58643,50780,50510,49784,50866,41499,59036,42195,58649,50791,50499,49792,50848,41488,59047,42188,58659,50810,50481,49807,50824,41472,59061,42177,58673,50836,50457,49826,50794,41452,59080,42163,58691,50870,50426,49852,50756,41428,59104,42147,58713,50910,50388,49882,50713,41399,59131,42127,58738,50958,50343,49919,50662,41365,59162,42104,58768,51013,50291,49960,50604,41328,59197,42078,58801,51075,50233,50007,50540,41286,59236,42049,58838,51144,50167,50060,50468,41240,59279,42017,58878,51221,50094,50118,50389,41189,59326,41982,58922,51304,50014,50182,50303,41135,59375,41944,58969,51396,49926,50252,50208,41076,59429,41903,59019,51494,49830,50328,50105,41013,59485,41858,59072,51600,49726,50410,49994,40946,59544,41811,59128,51714,49614,50499,49874,40875,59607,41760,59186,51836,49492,50594,49745,40800,59672,41707,59248,51966,49362,50696,49606,40720,59740,41650,59311,52104,49222,50805,49457,40637,59810,41589,59378,52251,49072,50922,49297,40550,59883,41526,59446,52406,48912,51046,49127,40459,59958,41459,59516,52570,48741,51179,48946,40365,60036,41388,59589,52742,48559,51319,48753,40266,60115,41315,59664,52924,48366,51469,48548,40164,60196,41237,59740,53116,48161,51627,48330,40059,60280,41156,59818,53317,47944,51795,48099,39949,60365,41071,59898,53528,47714,51973,47855,39837,60451,40982,59979,53749,47471,52161,47597,39721,60540,40889,60063,53980,47215,52360,47325,39601,60630,40792,60148,54222,46945,52570,47038,39478,60722,40691,60234,54475,46661,52792,46737,39352,60817,40585,60323,54739,46363,53026,46420,39223,60913,40475,60414,55014,46050,53272,46087,39091,61011,40360,60507,55300,45722,53531,45740,38955,61112,40241,60603,55598,45380,53804,45376,38817,61215,40116,60701,55908,45023,54091,44996,38675,61322,39985,60803,56230,44650,54392,44601,38531,61432,39850,60908,56565,44263,54709,44189,38383,61546,39708,61018,56912,43861,55040,43762,38231,61665,39560,61132,57271,43444,55387,43320,38076,61789,39405,61252,57643,43012,55750,42862,37917,61919,39244,61379,58028,42567,56130,42390,37754,62056,39075,61513,58425,42108,56525,41904,37587,62201,38898,61655,58835,41637,56937,41405,37414,62356,38712,61807,59257,41153,57366,40894,37236,62521,38518,61970,59691,40658,57811,40371,37052,62698,38313,62145,60137,40154,58272,39839,36860,62889,38098,62335,60594,39640,58750,39299,36661,63095,37871,62540,61062,39120,59242,38752,36453,63319,37632,62763,61540,38594,59750,38201,36234,63562,37378,63006,62027,38064,60271,37648,36004,63827,37110,63272,62523,37532,60806,37094,35761,64117,36825,63562,63025,37002,61352,36544,35503,64434,36523,63880,63532,36475,61908,36000,35228,64781,36201,64229,64044,35954,62472,35464,34935,65162,35857,64611,64557,35443,63043,34942,34620,65579,35490,65031,65070,34944,63619,34437,34282,66038,35098,65491,65582,34463,64196,33937,33918,66522,34678,65978,66087,33986,64771,33424,33523,67017,34227,66477,66584,33497,65341,32901,33097,67521,33743,66985,67069,32997,65902,32366,32634,68034,33222,67504,67539,32486,66451,31822,32148,68556,32679,68033,68005,31965,66997,31269,31651,69086,32127,68570,68480,31434,67554,30707,31146,69622,31567,69116,68963,30893,68120,30138,30631,70166,31000,69669,69455,30345,68694,29561,30109,70715,30427,70229,69954,29788,69275,28979,29578,71269,29849,70795,70461,29224,69863,28392,29041,71828,29268,71367,70975,28653,70455,27801,28497,72391,28683,71944,71496,28077,71052,27207,27948,72956,28098,72524,72022,27496,71651,26612,27395,73524,27512,73107,72554,26911,72251,26016,26838,74093,26926,73692,73090,26324,72851,25422,26280,74662,26343,74278,73629,25736,73449,24831,25721,75231,25764,74864,74172,25147,74043,24244,25162,75797,25189,75448,74717,24560,74632,23663,24606,76361,24621,76029,75263,23976,75213,23090,24053,76922,24060,76605,75808,23397,75786,22526,23506,77477,23508,77177,76353,22824,76347,21974,22966,78026,22966,77741,76895,22259,76895,21435,22436,78566,22436,78296,77431,21704,77431,20907,21917,79093,21917,78840,77956,21160,77956,20393,21412,79607,21412,79372,78468,20628,78468,19895,20923,80105,20923,79888,78965,20112,78965,19414,20450,80586,20450,80388,79446,19612,79446,18952,19997,81048,19997,80869,79908,19131,79908,18511,19564,81489,19564,81329,80350,18671,80350,18092,19153,81908,19153,81766,80770,18234,80770,17698,18767,82302,18767,82179,81167,17821,81167,17330,18406,82670,18406,82565,81537,17435,81537,16990,18072,83010,18072,82923,81880,17077,81880,16680,17768,83320,17768,83250,82193,16750,82193,16401,17494,83599,17494,83544,82475,16456,82475,16154,17253,83846,17253,83804,82724,16196,82724,15942,17045,84058,17045,84028,82939,15972,82939,15766,16872,84234,16872,84215,83117,15785,83117,15627,16736,84373,16736,84362,83258,15638,83258,15526,16637,84474,16637,84469,83360,15531,83360,15465,16577,84535,16577,84534,83422,15466,83422,15445,16557,84555,16557,84555,83443,15445,83443" data-film="/studio-motion.mp4"><canvas class="move" width="1280" height="800" aria-hidden="true" hidden=""></canvas><div class="display"><button class="laptop" data-work="" aria-label="Прокрутите до Matix"><span class="terminal-title"><i></i><i></i><i></i><span>matix / web — build</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></span><span class="code"><span class="command"><strong>~/matix</strong> <b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></b> <!-- -->npm run build<span class="cursor"></span></span><span class="log" data-at="10">tsc -b &amp;&amp; vite build</span><span class="log" data-at="21"><em>import</em> <!-- -->{ createRoot }<!-- --> <em>from</em> <b>&#x27;react-dom/client&#x27;</b></span><span class="log" data-at="32"><em>import</em> App <em>from</em> <b>&#x27;./App.tsx&#x27;</b></span><span class="log" data-at="42"><em>const</em> root = document.<strong>getElementById</strong>(<b>&#x27;root&#x27;</b>)!</span><span class="log" data-at="50"><strong>createRoot</strong>(root).<strong>render</strong>(<em>&lt;App /&gt;</em>)</span><span class="log" data-at="64"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> TypeScript</span><span class="log" data-at="74"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> assets / HomePage</span><span class="log" data-at="86"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> dist / index.html</span><span class="log" data-at="95"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> https://matix.ntmanh.io.vn</span></span><span class="readout"><span data-states="Подготовка|Загрузка|Сборка|Экспорт|Готово">Подготовка</span><b>0%</b></span><span class="meter"><span></span></span></button><article class="slide matix" hidden=""><a class="landing" href="https://matix.ntmanh.io.vn/" target="_blank" rel="noopener noreferrer" aria-label="Matix · matix.ntmanh.io.vn"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> 100% <b>matix.ntmanh.io.vn</b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span><img alt="Matix — Plan once. Show up daily." src="/matix-site.webp" loading="lazy" decoding="async"/></a></article><article class="slide vertex" hidden=""><div><small>E-commerce platform</small><h2>Vertex</h2><p>Торговая платформа с отдельными сервисами для покупок и управления магазином.</p><button data-panel="vertex">Подробнее<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="https://vertex.ntmanh.io.vn">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/vertex.webp" alt="Vertex" loading="lazy" decoding="async"/></div></article><article class="slide ntm" hidden=""><div><small>Personal website</small><h2>NTM Portfolio</h2><p>Мой персональный сайт о проектах, технических решениях и образовании.</p><button data-panel="ntm">Подробнее<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="#top" data-home="">в студию<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/ntm.webp" alt="NTM Portfolio" loading="lazy" decoding="async"/></div></article><article class="slide adam" hidden=""><div><small>E-commerce website</small><h2>Adam Store</h2><p>Интерфейс магазина одежды с личным кабинетом и обслуживанием после покупки.</p><button data-panel="adam">Подробнее<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><a href="https://fe-adam-store.vercel.app">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="shots"><img src="/adam.webp" alt="Adam Store" loading="lazy" decoding="async"/></div></article></div></div><div class="title"><h1 aria-label="Nguyễn Thành Mạnh">NGUYEN THANH MANH</h1><div class="script">Product Builder</div></div><div class="hanger"><button class="badge" data-panel="profile" aria-label="профиль · Nguyễn Thành Mạnh"><span class="paper"><span class="id-header">NTM<span>.</span><small>2026</small></span><span class="id-name">Nguyễn Thành Mạnh</span><span class="id-role">FULL-STACK &amp; MOBILE</span><span class="barcode"></span><span class="id-mail">ntmanh@ntmanh.io.vn</span></span></button></div><nav aria-label="Portfolio"><a class="logo" href="#top" data-home="" aria-label="в студию">NTM<span>.</span></a><a class="tag" href="#experience" data-work="">проекты</a><a class="tag" href="#resume">профиль</a><a class="tag contact-tag" href="mailto:ntmanh@ntmanh.io.vn" data-panel="contact">контакты</a><a class="tag cv-tag" href="/nguyen-thanh-manh-cv.pdf" download="Nguyen-Thanh-Manh-CV.pdf">CV<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></a></nav><button class="hint" data-work=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg><span>Прокрутите до Matix</span><span>профиль</span></button><div class="tools"><button data-panel="language" aria-label="Язык"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg>RU</button><button data-motion="" data-pause="Пауза" data-play="Продолжить" aria-label="Пауза"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"></rect><rect x="5" y="3" width="5" height="18" rx="1"></rect></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button></div><div class="mobile-build" aria-hidden="true" hidden=""><strong>~/matix</strong> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg> npm run build<span></span></div><div class="mobile-intro" hidden=""><strong>Solo Full-stack &amp; Mobile Developer</strong><p>Android-приложение для формирования привычек, концентрации и самодисциплины.</p></div><div class="mobile-intro" hidden=""><strong>Team Lead · Full-stack Developer</strong><p>Торговая платформа с отдельными сервисами для покупок и управления магазином.</p></div><div class="mobile-intro" hidden=""><strong>Independent Developer</strong><p>Мой персональный сайт о проектах, технических решениях и образовании.</p></div><div class="mobile-intro" hidden=""><strong>Front-end Developer · Team Project</strong><p>Интерфейс магазина одежды с личным кабинетом и обслуживанием после покупки.</p></div><section class="cases" aria-label="проекты" hidden=""><button class="prev" aria-label="назад"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span aria-live="polite">01 / 04</span><button class="case-info" data-panel="matix">Подробнее<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button><button class="next" aria-label="дальше"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></section><dialog id="matix" aria-labelledby="matix-title"><small>2026 —<!-- --> Сейчас</small><h2 id="matix-title">Matix</h2><strong>Solo Full-stack &amp; Mobile Developer</strong><div class="device" data-object="Phone" data-model="/devices.glb" data-image="/matix.webp" data-loading="Загрузка…" data-error="3D недоступно на этом устройстве."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Смотреть в 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Влево" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Тяните для поворота</span><button aria-label="Вправо" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Я разработал интерфейс и серверную часть и выпустил приложение в Google Play. Adaptive Discipline учитывает прогресс пользователя. На Android полноэкранные будильники и Accessibility Service помогают ограничивать отвлекающие приложения.</p><p class="stack">React Native · Expo · TypeScript · Express.js · MongoDB · SQLite · Android Native APIs</p><p><a href="https://matix.ntmanh.io.vn/" target="_blank" rel="noopener noreferrer">matix.ntmanh.io.vn <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></p><a href="https://play.google.com/store/apps/details?id=vn.ntmcpn.matix">Google Play<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="vertex" aria-labelledby="vertex-title"><small>15.10 — 26.12.2025</small><h2 id="vertex-title">Vertex</h2><strong>Team Lead · Full-stack Developer</strong><div class="device" data-object="Laptop" data-model="/devices.glb" data-image="/vertex.webp" data-loading="Загрузка…" data-error="3D недоступно на этом устройстве."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Смотреть в 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Влево" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Тяните для поворота</span><button aria-label="Вправо" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Я руководил командой и интеграцией сервисов оплаты и доставки через YARP и gRPC. Работал над витриной, корзиной, оформлением заказа, панелью управления, чатом и уведомлениями через SignalR.</p><p class="stack">Next.js · .NET 9 · YARP · gRPC · SignalR</p><a href="https://vertex.ntmanh.io.vn">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="ntm" aria-labelledby="ntm-title"><small>12.2025 —<!-- --> Сейчас</small><h2 id="ntm-title">NTM Portfolio</h2><strong>Independent Developer</strong><div class="device" data-object="Laptop" data-model="/devices.glb" data-image="/ntm.webp" data-loading="Загрузка…" data-error="3D недоступно на этом устройстве."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Смотреть в 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Влево" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Тяните для поворота</span><button aria-label="Вправо" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Я разработал адаптивный интерфейс, подготовил описания проектов и разместил сайт на Vercel с собственным доменом. Текущая версия включает статическое резюме и интерактивный переход к проектам на экране ноутбука.</p><p class="stack">Next.js · TypeScript · Vercel</p><a href="#top" data-home="">в студию<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="adam" aria-labelledby="adam-title"><small>27.07 — 28.08.2025</small><h2 id="adam-title">Adam Store</h2><strong>Front-end Developer · Team Project</strong><div class="device" data-object="Laptop" data-model="/devices.glb" data-image="/adam.webp" data-loading="Загрузка…" data-error="3D недоступно на этом устройстве."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Смотреть в 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Влево" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Тяните для поворота</span><button aria-label="Вправо" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Я разработал отслеживание заказов, отзывы после доставки, редактирование профиля и управление адресами. Вместе с командой интегрировал эти сценарии в магазин.</p><p class="stack">Next.js · React</p><a href="https://fe-adam-store.vercel.app">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog></div></div><section id="resume" class="resume" aria-labelledby="resume-title"><header><small>Дананг, Вьетнам</small><a href="/nguyen-thanh-manh-cv.pdf" download="">CV<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></a></header><div class="story"><div><h2 id="resume-title">Nguyễn Thành Mạnh</h2><h3>Full-stack &amp; Mobile Developer</h3><small>Independent Product Builder</small></div><div><p class="lead">Я создаю мобильные приложения и веб-системы — от первых эскизов до выпуска продукта.</p><p>Хочу работать в команде инженеров, развивать системное мышление, улучшать качество кода и учиться эксплуатации продуктов. Интересуюсь архитектурой ПО, UX и производительностью.</p></div></div><div class="history" id="experience"><h2>Опыт и образование</h2><ol><li><div><small>2026 —<!-- --> Сейчас</small><span>Опубликовано в Google Play</span></div><div><h3>Matix</h3><strong>Solo Full-stack &amp; Mobile Developer</strong><p>Android-приложение для формирования привычек, концентрации и самодисциплины.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>О проекте</summary><p>Я разработал интерфейс и серверную часть и выпустил приложение в Google Play. Adaptive Discipline учитывает прогресс пользователя. На Android полноэкранные будильники и Accessibility Service помогают ограничивать отвлекающие приложения.</p><p>React Native · Expo · TypeScript · Express.js · MongoDB · SQLite · Android Native APIs</p><p><a href="https://matix.ntmanh.io.vn/" target="_blank" rel="noopener noreferrer">matix.ntmanh.io.vn <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></p><a href="https://play.google.com/store/apps/details?id=vn.ntmcpn.matix">Google Play<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="matix" aria-label="Подробнее · Matix"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>12.2025 —<!-- --> Сейчас</small><span>Личный проект</span></div><div><h3>NTM Portfolio</h3><strong>Independent Developer</strong><p>Мой персональный сайт о проектах, технических решениях и образовании.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>О проекте</summary><p>Я разработал адаптивный интерфейс, подготовил описания проектов и разместил сайт на Vercel с собственным доменом. Текущая версия включает статическое резюме и интерактивный переход к проектам на экране ноутбука.</p><p>Next.js · TypeScript · Vercel</p><a href="#top" data-home="">в студию<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="ntm" aria-label="Подробнее · NTM Portfolio"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>15.10 — 26.12.2025</small><span>Командный проект</span></div><div><h3>Vertex</h3><strong>Team Lead · Full-stack Developer</strong><p>Торговая платформа с отдельными сервисами для покупок и управления магазином.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>О проекте</summary><p>Я руководил командой и интеграцией сервисов оплаты и доставки через YARP и gRPC. Работал над витриной, корзиной, оформлением заказа, панелью управления, чатом и уведомлениями через SignalR.</p><p>Next.js · .NET 9 · YARP · gRPC · SignalR</p><a href="https://vertex.ntmanh.io.vn">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="vertex" aria-label="Подробнее · Vertex"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>27.07 — 28.08.2025</small><span>Командный проект</span></div><div><h3>Adam Store</h3><strong>Front-end Developer · Team Project</strong><p>Интерфейс магазина одежды с личным кабинетом и обслуживанием после покупки.</p><details><summary><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>О проекте</summary><p>Я разработал отслеживание заказов, отзывы после доставки, редактирование профиля и управление адресами. Вместе с командой интегрировал эти сценарии в магазин.</p><p>Next.js · React</p><a href="https://fe-adam-store.vercel.app">Demo<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></details></div><button data-panel="adam" aria-label="Подробнее · Adam Store"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></li><li><div><small>2023 — <!-- -->Сейчас</small><span>Образование</span></div><div><h3>Университет технического образования</h3><p>Информационные технологии<!-- --> · GPA 3.2/4.00</p></div></li></ol></div><div class="technologies"><h2>Навыки</h2><dl><div><dt>Front-end</dt><dd>React, Next.js, Redux, SCSS, HTML, CSS</dd></div><div><dt>Back-end</dt><dd>Express.js, .NET, Microservices, gRPC, Redis</dd></div><div><dt>Mobile</dt><dd>React Native, Expo, Android Native APIs</dd></div><div><dt>Data</dt><dd>SQL Server, MongoDB, SQLite</dd></div><div><dt>Languages</dt><dd>TypeScript, JavaScript, Java, C#, C, SQL</dd></div><div><dt>Tools</dt><dd>Git, GitHub, Linux, Vercel, Google Play Console</dd></div></dl></div></section><footer class="footer" id="contact-info"><div class="contact-row"><a class="logo" href="#top" data-home="" aria-label="в студию">NTM<span>.</span></a><address><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Дананг, Вьетнам</span><a href="mailto:ntmanh@ntmanh.io.vn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>ntmanh@ntmanh.io.vn</a></address><a class="up" href="#top" aria-label="в студию" data-home=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a></div><div class="legal"><span>© 2026 Copyright by Nguyen Thanh Manh</span><span>Full-stack &amp; Mobile Developer</span></div></footer><dialog id="profile" aria-labelledby="person"><small>INDEPENDENT PRODUCT BUILDER</small><h2 id="person">Nguyễn Thành Mạnh</h2><strong>Full-stack &amp; Mobile Developer</strong><div class="device" data-object="Badge" data-model="/devices.glb" data-loading="Загрузка…" data-error="3D недоступно на этом устройстве."><button class="launch"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> <!-- -->Смотреть в 3D</button><output aria-live="polite"></output><div class="turns" hidden=""><button aria-label="Влево" data-turn="-.28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><span>Тяните для поворота</span><button aria-label="Вправо" data-turn=".28"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div></div><p>Я создаю мобильные приложения и веб-системы — от первых эскизов до выпуска продукта.</p><p>Хочу работать в команде инженеров, развивать системное мышление, улучшать качество кода и учиться эксплуатации продуктов. Интересуюсь архитектурой ПО, UX и производительностью.</p><h3>Образование</h3><p>2023 — <!-- -->Сейчас<!-- --> · <!-- -->Университет технического образования<br/>Информационные технологии<!-- --> · GPA 3.2/4.00</p><h3>Навыки</h3><dl><div><dt>Front-end</dt><dd>React, Next.js, Redux, SCSS, HTML, CSS</dd></div><div><dt>Back-end</dt><dd>Express.js, .NET, Microservices, gRPC, Redis</dd></div><div><dt>Mobile</dt><dd>React Native, Expo, Android Native APIs</dd></div><div><dt>Data</dt><dd>SQL Server, MongoDB, SQLite</dd></div><div><dt>Languages</dt><dd>TypeScript, JavaScript, Java, C#, C, SQL</dd></div><div><dt>Tools</dt><dd>Git, GitHub, Linux, Vercel, Google Play Console</dd></div></dl><a href="mailto:ntmanh@ntmanh.io.vn">ntmanh@ntmanh.io.vn<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="contact" aria-labelledby="mail"><small>Nguyễn Thành Mạnh<!-- --> / <!-- -->Дананг, Вьетнам</small><h2 id="mail">Давайте работать вместе.</h2><a href="mailto:ntmanh@ntmanh.io.vn">ntmanh@ntmanh.io.vn<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><dialog id="language" aria-label="Язык"><a href="/vi/" lang="vi">Tiếng Việt</a><a href="/en/" lang="en">English</a><a href="/ru/" lang="ru">Русский</a><button class="close" aria-label="Закрыть"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></dialog><noscript><style>.track{height:100svh}.tools,.hanger,.hint,.display,.history button{display:none}</style></noscript><script>(() => {
   const root = document.getElementById("top");
   const find = (selector) => root.querySelector(selector);
   const all = (selector) => Array.from(root.querySelectorAll(selector));
@@ -1216,22 +1340,42 @@ main:has(dialog[open]) .stage * {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const motion = find("[data-motion]");
   const readout = find(".readout b"),
+    mobileBuild = find(".mobile-build"),
     status = find("[data-states]");
   const states = status.dataset.states.split("|"),
     logs = all(".log");
   const meter = find(".meter span"),
     title = find(".title"),
     hanger = find(".hanger");
+  const canvas = find(".move");
+  const context = canvas.getContext("2d", { alpha: false });
+  const screen = find(".display");
+  const info = find(".case-info");
+  const corners = desk.dataset.camera.split(",").map((n) => Number(n) / 100000);
+  const film = document.createElement("video");
+  film.muted = true;
+  film.playsInline = true;
+  film.preload = "auto";
   let index = -1,
     distance,
-    zoom,
-    shift,
+    width,
+    height,
+    startWidth,
+    endWidth,
+    startY,
+    endY;
+  let requested = 0,
+    tour = 0,
+    decoded = -1,
+    shown = -1,
     frame = 0,
-    last = -1;
+    seeking = 0,
+    loaded = false,
+    failed = false;
   const clamp = (n) => Math.min(1, Math.max(0, n));
   const pad = (n) => String(n).padStart(2, "0");
   function show(n) {
-    if (n === index) return;
+    if (index === n) return;
     const hadFocus =
       document.activeElement === laptop ||
       slides[index]?.contains(document.activeElement);
@@ -1240,76 +1384,233 @@ main:has(dialog[open]) .stage * {
       slide.hidden = i !== n;
       intros[i].hidden = slide.hidden;
     });
-
+    info.hidden = n !== 0;
     cases.hidden = n < 0;
     laptop.hidden = n >= 0;
     stage.dataset.view = n < 0 ? "studio" : "work";
     if (n >= 0)
       find(".cases span").textContent = pad(n + 1) + " / " + pad(slides.length);
     if (hadFocus)
-      (n < 0 ? laptop : slides[n].querySelector("button")).focus({
+      (n < 0 ? laptop : slides[n].querySelector("button,a")).focus({
         preventScroll: true,
       });
   }
-  // Keep the projected screen and the desk on the same plane throughout the push-in.
-  function paint() {
-    frame = 0;
-    const progress = clamp(window.scrollY / distance);
-    if (progress === last) return;
-    last = progress;
-    const t = reduced.matches
-      ? Number(progress === 1)
-      : progress * progress * (3 - 2 * progress);
-    desk.classList.toggle("zoomed", t === 1);
+  // Map a rectangular HTML surface onto the projected display in this Blender frame.
+  function project(i) {
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = corners.slice(i * 8, i * 8 + 8);
+    const dx1 = x1 - x2,
+      dx2 = x3 - x2,
+      dx3 = x0 - x1 + x2 - x3;
+    const dy1 = y1 - y2,
+      dy2 = y3 - y2,
+      dy3 = y0 - y1 + y2 - y3;
+    const det = dx1 * dy2 - dx2 * dy1;
+    const g = (dx3 * dy2 - dx2 * dy3) / det,
+      h = (dx1 * dy3 - dx3 * dy1) / det;
+    const sx = 0.6911084,
+      sy = 0.6688578;
+    const matrix = [
+      (x1 - x0 + g * x1) / sx,
+      ((y1 - y0 + g * y1) * height) / (width * sx),
+      0,
+      g / (width * sx),
+      ((x3 - x0 + h * x3) * width) / (height * sy),
+      (y3 - y0 + h * y3) / sy,
+      0,
+      h / (height * sy),
+      0,
+      0,
+      1,
+      0,
+      x0 * width,
+      y0 * height,
+      0,
+      1,
+    ];
+    screen.style.transform = "matrix3d(" + matrix.join(",") + ")";
+  }
+  function display(i) {
+    if (i === shown) return;
+    shown = i;
+    const t = i / 100,
+      eased = t * t * (3 - 2 * t);
+    const scale = (startWidth + (endWidth - startWidth) * eased) / width;
+    const dy = startY + (endY - startY) * eased;
     desk.style.transform =
-      t === 1
-        ? "none"
-        : "translate3d(0," +
-          shift * t +
-          "px,0) scale(" +
-          (1 + (zoom - 1) * t) +
-          ")";
-    const fade = clamp(t * 3);
-    hanger.style.opacity = 1 - fade;
-    title.style.opacity = 1 - fade;
-    title.style.translate = "0 " + -fade * 25 + "%";
-    hanger.style.translate = "0 " + -fade * 110 + "%";
+      "translate3d(-50%,calc(-50% + " + dy + "px),0) scale(" + scale + ")";
+    desk.classList.toggle("zoomed", i === 100);
+    canvas.hidden = i === 0 || i === 100;
+    project(i);
+    const fade = clamp(t * 3.3);
+    title.style.opacity = hanger.style.opacity = 1 - fade;
+    title.style.translate = "0 " + -fade * 32 + "%";
+    hanger.style.translate = "0 " + -fade * 112 + "%";
     hanger.inert = fade === 1;
-    const pct = Math.floor(progress * 100);
+  }
+  function build(pct) {
     readout.textContent = pct + "%";
-    meter.style.transform = "scaleX(" + progress + ")";
+    meter.style.transform = "scaleX(" + pct / 100 + ")";
     status.textContent =
-      states[pct === 100 ? 3 : pct >= 55 ? 2 : pct > 0 ? 1 : 0];
-    logs.forEach((line, i) => {
-      line.style.visibility = pct >= [18, 48, 80][i] ? "visible" : "hidden";
+      states[pct === 100 ? 4 : pct >= 84 ? 3 : pct >= 44 ? 2 : pct > 0 ? 1 : 0];
+    mobileBuild.hidden = pct < 30 || pct === 100;
+    if (!mobileBuild.hidden)
+      mobileBuild.querySelector("span").textContent =
+        status.textContent + " · " + readout.textContent;
+    logs.forEach((line) => {
+      line.style.visibility =
+        pct >= Number(line.dataset.at) ? "visible" : "hidden";
     });
-    if (progress > 0.1)
+    if (pct > 0) {
       slides[0].querySelectorAll("img[loading=lazy]").forEach((img) => {
         img.loading = "eager";
       });
-    if (progress === 1 && index < 0) show(0);
-    if (progress < 1 && index >= 0) show(-1);
+    }
+    if (pct === 100 && index < 0) show(0);
+    if (pct !== 100 && index >= 0) show(-1);
+  }
+  function loadFilm() {
+    if (
+      film.src ||
+      reduced.matches ||
+      navigator.connection?.saveData ||
+      !context ||
+      !film.canPlayType("video/mp4")
+    )
+      return;
+    film.src = desk.dataset.film;
+    // Some mobile browsers defer video data indefinitely in low power mode.
+    setTimeout(() => {
+      if (!loaded && !failed) usePosters();
+    }, 2200);
+  }
+  // Coalesce scroll events while a seek is pending. Only paint complete frames:
+  // the canvas and the screen transform are committed in the same browser task.
+  function seek() {
+    if (
+      !loaded ||
+      seeking ||
+      requested === decoded ||
+      requested === 0 ||
+      requested === 100 ||
+      failed ||
+      reduced.matches
+    )
+      return;
+    seeking = requested;
+    film.currentTime = (seeking + 0.25) / 50;
+  }
+  film.addEventListener("loadeddata", () => {
+    loaded = true;
+    failed = false;
+    seek();
+  });
+  film.addEventListener("seeked", () => {
+    // Keep the frame number we requested, since browsers may round currentTime.
+    const i = seeking;
+    seeking = 0;
+    if (!i || !requested || requested === 100 || reduced.matches || failed)
+      return;
+    decoded = i;
+    context.drawImage(film, 0, 0);
+    display(decoded);
+    seek();
+  });
+  function usePosters() {
+    failed = true;
+    paint();
+  }
+  film.addEventListener("error", usePosters);
+  const poster = new Image();
+  function prepare() {
+    if (!poster.src) poster.src = "/studio-front.webp";
+    loadFilm();
+  }
+  function paint() {
+    frame = 0;
+    const target = Math.floor(clamp(window.scrollY / distance) * 100);
+    let pct = target;
+    // Bridge discrete mouse-wheel steps without taking over native scrolling.
+    const gap = target - requested;
+    if (
+      !tour &&
+      !reduced.matches &&
+      !failed &&
+      shown >= 0 &&
+      Math.abs(gap) > 1 &&
+      Math.abs(gap) < 20
+    ) {
+      pct = requested + Math.sign(gap) * Math.ceil(Math.abs(gap) * 0.35);
+      frame = requestAnimationFrame(paint);
+    }
+    if (pct === requested && shown >= 0 && !failed) return;
+    requested = pct;
+    build(pct);
+    if (pct > 0 && pct < 100) prepare();
+    if (pct === 0 || pct === 100) display(pct);
+    else if (failed || !film.src || reduced.matches)
+      display(pct < 25 ? 0 : 100);
+    else {
+      if (shown < 0) display(decoded > 0 ? decoded : 0);
+      if (decoded === requested) display(decoded);
+      else seek();
+    }
   }
   function resize() {
     const w = stage.clientWidth,
       h = stage.clientHeight;
-    desk.classList.remove("zoomed");
-    const width = desk.offsetWidth,
-      screen = width * (572 / 1672);
+    const portrait = w / h < 0.85;
+    startWidth = portrait
+      ? Math.min(1.68 * w, 1.27 * h)
+      : Math.min(1.66 * h, Math.max(1.35 * h, w));
+    endWidth = Math.min(1.365 * w, 1.56 * h);
+    startY = h * (portrait ? 0.605 : 0.5);
+    endY = h * (portrait ? 0.46 : 0.467);
+    desk.style.width = endWidth + "px";
+    width = parseFloat(getComputedStyle(desk).width);
+    height = (width * 5) / 8;
     distance = Math.max(1, (track.offsetHeight - h) * 0.6);
-    zoom = Math.max(1, Math.min(w * 0.91, h * 1.15) / screen);
-    const center = h * (w / h < 0.8 ? 0.46 : 0.465);
-    shift = center - (desk.offsetTop + desk.offsetHeight * (518 / 941 - 0.5));
-    desk.style.setProperty("--final-width", width * zoom + "px");
-    desk.style.setProperty("--final-center", center + "px");
-    last = -1;
+    shown = -1;
     paint();
   }
+  stage.addEventListener("wheel", prepare, { once: true, passive: true });
+  for (const el of all("[data-work]"))
+    el.addEventListener("pointerdown", prepare, { once: true, passive: true });
+  function cancelTour() {
+    if (tour) cancelAnimationFrame(tour);
+    tour = 0;
+  }
+  for (const event of [
+    "pointerdown",
+    "wheel",
+    "touchstart",
+    "keydown",
+    "resize",
+  ])
+    window.addEventListener(event, cancelTour, { passive: true });
+  reduced.addEventListener("change", cancelTour);
   function go(top) {
-    window.scrollTo({ top, behavior: reduced.matches ? "instant" : "smooth" });
+    cancelTour();
+    const start = window.scrollY;
+    if (reduced.matches || Math.max(start, top) > distance + 2) {
+      window.scrollTo({
+        top,
+        behavior: reduced.matches ? "instant" : "smooth",
+      });
+      return;
+    }
+    // The rendered camera path already eases in and out.
+    const duration = Math.max(220, (2300 * Math.abs(top - start)) / distance);
+    const begin = performance.now();
+    function step(now) {
+      const t = clamp((now - begin) / duration);
+      window.scrollTo({ top: start + (top - start) * t, behavior: "instant" });
+      tour = t < 1 ? requestAnimationFrame(step) : 0;
+    }
+    tour = requestAnimationFrame(step);
   }
   const home = () => go(0);
   const work = () => {
+    prepare();
     if (index > 0) show(0);
     go(Math.ceil(distance) + 1);
   };
