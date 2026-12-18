@@ -1724,7 +1724,10 @@ main:has(dialog[open]) .stage :is(.cursor, .hint svg, .badge) {
   const work = () => {
     prepare();
     if (index > 0) show(0);
-    go(Math.ceil(distance) + 1);
+    // An instant jump lands halfway into the static part of the track. This
+    // gives the browser room to scroll a focused project control into view.
+    const hold = track.offsetHeight - stage.clientHeight - distance;
+    go(Math.ceil(distance + (reduced.matches ? hold / 2 : 0)) + 1);
   };
   const next = () => (index < 0 ? work() : show((index + 1) % slides.length));
   const back = () =>
