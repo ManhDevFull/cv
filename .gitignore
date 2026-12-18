@@ -70,3 +70,4 @@ next-env.d.ts
 
 # Approved Blender shot, checked by SHA-256
 !public/studio-motion.mp4
+!public/studio-small.mp4

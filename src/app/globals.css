@@ -492,20 +492,30 @@ svg.lucide {
   width: min(100vw, 166svh);
   aspect-ratio: 8/5;
   transform: translate(-50%, calc(-50% + 50svh));
-  background: url("/studio.webp") center/cover no-repeat;
-  mask-image:
+  --mask:
     linear-gradient(90deg, transparent, black 6%, black 94%, transparent),
     linear-gradient(transparent, black 9%, black 94%, transparent);
-  mask-composite: intersect;
 }
+.desk::before {
+  content: "";
+  background: url("/studio.webp") center/cover no-repeat;
+}
+.desk::before,
 .move {
+  mask-image: var(--mask);
+  mask-composite: intersect;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
-.desk.zoomed {
+@media (min-width: 1400px), (min-resolution: 1.5dppx) and (min-width: 750px) {
+  .desk::before {
+    background-image: url("/studio-wide.webp");
+  }
+}
+.desk.zoomed::before {
   background-image: url("/studio-front.webp");
 }
 .stage:after {
@@ -522,10 +532,8 @@ svg.lucide {
 }
 .display {
   position: absolute;
-  width: 69.11084%;
-  height: 66.88578%;
   transform-origin: 0 0;
-  border-radius: 0.45%;
+  border-radius: 1.8% / 3%;
   overflow: hidden;
   container-type: inline-size;
   background: #080a09;
@@ -1225,7 +1233,7 @@ main:has(dialog[open]) .stage :is(.cursor, .hint svg, .badge) {
 }
 .landing span {
   width: 100%;
-  height: 7.5%;
+  height: 4%;
   display: flex;
   align-items: center;
   padding: 0 2cqw;
@@ -1233,7 +1241,7 @@ main:has(dialog[open]) .stage :is(.cursor, .hint svg, .badge) {
   color: #87ffc1;
   background: #1a201e;
   font:
-    500 1.94cqw/1 Tight,
+    500 1.46cqw/1 Tight,
     sans-serif;
 }
 .landing b {
@@ -1253,8 +1261,8 @@ main:has(dialog[open]) .stage :is(.cursor, .hint svg, .badge) {
 }
 .landing img {
   width: 100%;
-  height: 92.5%;
-  object-fit: cover;
+  height: 96%;
+  object-fit: contain;
   object-position: top;
 }
 .slide .landing:focus-visible {
@@ -1277,12 +1285,12 @@ main:has(dialog[open]) .stage :is(.cursor, .hint svg, .badge) {
   .desk {
     width: min(168vw, 127svh);
     transform: translate(-50%, calc(-50% + 60.5svh));
-    mask-image: linear-gradient(transparent, black 12%, black 94%, transparent);
+    --mask: linear-gradient(transparent, black 12%, black 94%, transparent);
   }
 }
 @media (min-aspect-ratio: 1.95) {
   .desk {
-    mask-image: linear-gradient(
+    --mask: linear-gradient(
       90deg,
       transparent,
       black 17%,
@@ -1300,7 +1308,7 @@ main:has(dialog[open]) .stage :is(.cursor, .hint svg, .badge) {
     font-size: 13px;
   }
   .slide .landing span {
-    font-size: 2.7cqw;
+    font-size: 2.08cqw;
   }
   .slide:not(.matix) a {
     display: inline-flex;

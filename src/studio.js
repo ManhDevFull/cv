@@ -25,6 +25,11 @@
   const screen = find(".display");
   const info = find(".case-info");
   const corners = desk.dataset.camera.split(",").map((n) => Number(n) / 100000);
+  const last = corners.length / 8 - 1;
+  const sx = corners.at(-6) - corners.at(-8);
+  const sy = corners.at(-1) - corners.at(-7);
+  screen.style.width = sx * 100 + "%";
+  screen.style.height = sy * 100 + "%";
   const film = document.createElement("video");
   film.muted = true;
   film.playsInline = true;
@@ -38,6 +43,7 @@
     startY,
     endY;
   let requested = 0,
+    currentPercent = -1,
     tour = 0,
     decoded = -1,
     shown = -1,
@@ -71,6 +77,16 @@
   // Map a rectangular HTML surface onto the projected display in this Blender frame.
   function project(i) {
     const [x0, y0, x1, y1, x2, y2, x3, y3] = corners.slice(i * 8, i * 8 + 8);
+    // At the front view keep fine type on whole pixels, out of the 3D layer.
+    if (i === last) {
+      screen.style.transform =
+        "translate(" +
+        Math.round(x0 * width) +
+        "px," +
+        Math.round(y0 * height) +
+        "px)";
+      return;
+    }
     const dx1 = x1 - x2,
       dx2 = x3 - x2,
       dx3 = x0 - x1 + x2 - x3;
@@ -80,8 +96,6 @@
     const det = dx1 * dy2 - dx2 * dy1;
     const g = (dx3 * dy2 - dx2 * dy3) / det,
       h = (dx1 * dy3 - dx3 * dy1) / det;
-    const sx = 0.6911084,
-      sy = 0.6688578;
     const matrix = [
       (x1 - x0 + g * x1) / sx,
       ((y1 - y0 + g * y1) * height) / (width * sx),
@@ -105,14 +119,20 @@
   function display(i) {
     if (i === shown) return;
     shown = i;
-    const t = i / 100,
+    const t = i / last,
       eased = t * t * (3 - 2 * t);
     const scale = (startWidth + (endWidth - startWidth) * eased) / width;
     const dy = startY + (endY - startY) * eased;
     desk.style.transform =
-      "translate3d(-50%,calc(-50% + " + dy + "px),0) scale(" + scale + ")";
-    desk.classList.toggle("zoomed", i === 100);
-    canvas.hidden = i === 0 || i === 100;
+      i === last
+        ? "translate(" +
+          Math.round(-width / 2) +
+          "px," +
+          Math.round(dy - height / 2) +
+          "px)"
+        : "translate3d(-50%,calc(-50% + " + dy + "px),0) scale(" + scale + ")";
+    desk.classList.toggle("zoomed", i === last);
+    canvas.hidden = i === 0 || i === last;
     project(i);
     const fade = clamp(t * 3.3);
     title.style.opacity = hanger.style.opacity = 1 - fade;
@@ -150,7 +170,13 @@
       !film.canPlayType("video/mp4")
     )
       return;
-    film.src = desk.dataset.film;
+    const compact =
+      Math.max(startWidth, endWidth) * devicePixelRatio < 1700 ||
+      navigator.connection?.effectiveType === "3g";
+    film.src =
+      compact && desk.dataset.compact && !desk.dataset.film.startsWith("data:")
+        ? desk.dataset.compact
+        : desk.dataset.film;
     // Some mobile browsers defer video data indefinitely in low power mode.
     setTimeout(() => {
       if (!loaded && !failed) usePosters();
@@ -164,15 +190,17 @@
       seeking ||
       requested === decoded ||
       requested === 0 ||
-      requested === 100 ||
+      requested === last ||
       failed ||
       reduced.matches
     )
       return;
     seeking = requested;
-    film.currentTime = (seeking + 0.25) / 50;
+    film.currentTime = ((seeking + 0.25) * film.duration) / (last + 1);
   }
   film.addEventListener("loadeddata", () => {
+    canvas.width = film.videoWidth;
+    canvas.height = film.videoHeight;
     loaded = true;
     failed = false;
     seek();
@@ -181,7 +209,7 @@
     // Keep the frame number we requested, since browsers may round currentTime.
     const i = seeking;
     seeking = 0;
-    if (!i || !requested || requested === 100 || reduced.matches || failed)
+    if (!i || !requested || requested === last || reduced.matches || failed)
       return;
     decoded = i;
     context.drawImage(film, 0, 0);
@@ -200,8 +228,9 @@
   }
   function paint() {
     frame = 0;
-    const target = Math.floor(clamp(window.scrollY / distance) * 100);
-    let pct = target;
+    const progress = clamp(window.scrollY / distance);
+    const target = Math.floor(progress * last);
+    let nextFrame = target;
     // Bridge discrete mouse-wheel steps without taking over native scrolling.
     const gap = target - requested;
     if (
@@ -210,18 +239,24 @@
       !failed &&
       shown >= 0 &&
       Math.abs(gap) > 1 &&
-      Math.abs(gap) < 20
+      Math.abs(gap) < last * 0.2
     ) {
-      pct = requested + Math.sign(gap) * Math.ceil(Math.abs(gap) * 0.35);
+      nextFrame = requested + Math.sign(gap) * Math.ceil(Math.abs(gap) * 0.35);
       frame = requestAnimationFrame(paint);
     }
-    if (pct === requested && shown >= 0 && !failed) return;
-    requested = pct;
-    build(pct);
-    if (pct > 0 && pct < 100) prepare();
-    if (pct === 0 || pct === 100) display(pct);
+    const pct = Math.floor(
+      (nextFrame === target ? progress : nextFrame / last) * 100,
+    );
+    if (pct !== currentPercent) {
+      currentPercent = pct;
+      build(pct);
+    }
+    if (nextFrame === requested && shown >= 0 && !failed) return;
+    requested = nextFrame;
+    if (requested > 0 && requested < last) prepare();
+    if (requested === 0 || requested === last) display(requested);
     else if (failed || !film.src || reduced.matches)
-      display(pct < 25 ? 0 : 100);
+      display(pct < 25 ? 0 : last);
     else {
       if (shown < 0) display(decoded > 0 ? decoded : 0);
       if (decoded === requested) display(decoded);

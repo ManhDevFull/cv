@@ -20,6 +20,7 @@ const unlistedInput = (file) =>
   !(file.startsWith("public/") && Object.hasOwn(approved, file.slice(7)));
 const embedded =
   /data:(?:image|application)\/[\w.+-]+;base64,[A-Za-z0-9+/=]{2048}/i;
+const studioFilms = new Set(["studio-motion.mp4", "studio-small.mp4"]);
 const forbidden =
   /\.(?:mp4|mov|mkv|avi|webm|blend\d*|fbx|obj|ply|splat|onnx|ckpt|safetensors|npy|npz|env|sql)(?:$|\/)|(?:^|\/)\.env(?:\.|$)/i;
 function files(dir) {
@@ -31,7 +32,7 @@ function files(dir) {
   });
 }
 for (const [name, hash] of Object.entries(approved)) {
-  if (forbidden.test(name) && name !== "studio-motion.mp4")
+  if (forbidden.test(name) && !studioFilms.has(name))
     throw Error("Unexpected asset type: " + name);
   const path = join(output, name);
   if (
@@ -90,7 +91,8 @@ if (existsSync(".git")) {
   for (const file of tracked)
     if (
       existsSync(file) &&
-      ((forbidden.test(file) && file !== "public/studio-motion.mp4") ||
+      ((forbidden.test(file) &&
+        !(file.startsWith("public/") && studioFilms.has(file.slice(7)))) ||
         unlistedInput(file))
     )
       throw Error("Private tracked input: " + file);

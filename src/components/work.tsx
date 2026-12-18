@@ -82,14 +82,13 @@ function BuildScreen({ lang }: { lang: Language }) {
 export function Showreel({ lang }: { lang: Language }) {
   const t = copy[lang];
   return (
-    <div className="desk" data-camera={camera} data-film="/studio-motion.mp4">
-      <canvas
-        className="move"
-        width="1280"
-        height="800"
-        aria-hidden="true"
-        hidden
-      />
+    <div
+      className="desk"
+      data-camera={camera}
+      data-film="/studio-motion.mp4"
+      data-compact="/studio-small.mp4"
+    >
+      <canvas className="move" width="1" height="1" aria-hidden="true" hidden />
       <div className="display">
         <BuildScreen lang={lang} />
         {projects.map((p) =>
@@ -110,6 +109,8 @@ export function Showreel({ lang }: { lang: Language }) {
                 <img
                   alt="Matix — Plan once. Show up daily."
                   src="/matix-site.webp"
+                  srcSet="/matix-512.webp 512w, /matix-1248.webp 1248w, /matix-site.webp 3592w"
+                  sizes="min(96vw, 110svh)"
                   loading="lazy"
                   decoding="async"
                 />

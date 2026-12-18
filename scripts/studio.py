@@ -4,6 +4,7 @@ Run in Blender with --background --factory-startup -P scripts/studio.py -- OUTPU
 
 import json
 import random
+import subprocess
 import sys
 from math import cos, exp, log, pi, radians, sin
 from pathlib import Path
@@ -264,39 +265,111 @@ for x in [-0.422, 0.422]:
     box((x, -0.062, 0.784), (0.00095, 0.54, 0.0006), bronze, 0)
 for y in [-0.332, 0.208]:
     box((0, y, 0.784), (0.844, 0.00095, 0.0006), bronze, 0)
-# Laptop with integrated key wells, touchpad, display and feet.
-box((0, -0.036, 0.787), (0.394, 0.248, 0.006), ink, 0.003)
-box((0, -0.036, 0.798), (0.432, 0.284, 0.018), silver, 0.008)
-box((0, 0.082, 0.805), (0.38, 0.018, 0.009), ink)
-box((0, -0.111, 0.807), (0.163, 0.101, 0.0008), metal)
-box((0, -0.111, 0.8076), (0.161, 0.099, 0.0008), silver)
-box((0, 0.006, 0.807), (0.374, 0.131, 0.001), ink)
-for j in range(6):
-    for k in range(15):
-        if j == 0 and 4 <= k <= 10:
-            continue
-        x = (k - 7) * 0.0248
-        y = -0.047 + j * 0.0214
-        box((x, y, 0.809), (0.023, 0.019, 0.004), black, 0.0017)
-        box((x - 0.005, y + 0.003, 0.8111), (0.0026, 0.00085, 0.0002), china, 0)
-box((0, -0.047, 0.809), (0.172, 0.019, 0.004), black, 0.0015)
-for x in [-0.199, 0.199]:
-    for j in range(38):
-        box((x, -0.055 + j * 0.0032, 0.8074), (0.012, 0.0014, 0.001), metal, 0)
+
+
+# Rounded rectangles with independent plan radius and edge chamfer.
+def slab(p, size, radius, m, edge=0.00025, upright=False):
+    w, d, h = size
+    outline = []
+    for i, (sx, sy) in enumerate([(1, 1), (-1, 1), (-1, -1), (1, -1)]):
+        for j in range(9):
+            angle = (i + j / 8) * pi / 2
+            outline.append(
+                (
+                    sx * (w / 2 - radius) + cos(angle) * radius,
+                    sy * (d / 2 - radius) + sin(angle) * radius,
+                )
+            )
+    n = len(outline)
+    faces = [tuple(reversed(range(n))), tuple(range(n, n * 2))]
+    faces += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    body = shape([(x, y, z) for z in [-h / 2, h / 2] for x, y in outline], faces, m, p)
+    if upright:
+        body.rotation_euler.x = pi / 2
+    if edge:
+        bevel = body.modifiers.new("Machined lip", "BEVEL")
+        bevel.width = min(edge, h * 0.48)
+        bevel.segments = 3
+        body.modifiers.new("Normals", "WEIGHTED_NORMAL")
+    return body
+
+
+alloy = material("Space black aluminium", (0.155, 0.164, 0.178), 0.31, 0.8)
+cap = material("Satin keycaps", (0.017, 0.019, 0.021), 0.46)
+letters = material("Backlit legends", (0.87, 0.9, 0.95), 0.5, glow=0.75)
+for x in (-0.179, 0.179):
+    for y in (-0.141, 0.068):
+        cylinder((x, y, 0.7854), 0.012, 0.0028, ink)
+slab((0, -0.036, 0.7928), (0.42, 0.276, 0.0116), 0.017, alloy, 0.003)
+slab((0, -0.036, 0.7988), (0.4198, 0.2758, 0.001), 0.017, metal)
+slab((0, -0.036, 0.7993), (0.4194, 0.2754, 0.0008), 0.017, alloy)
+slab((0, 0.089, 0.800), (0.37, 0.011, 0.004), 0.004, ink)
+slab((0, -0.102, 0.7998), (0.178, 0.113, 0.0004), 0.009, ink)
+slab((0, -0.102, 0.8000), (0.1766, 0.1116, 0.00025), 0.0084, alloy)
+slab((0, -0.171, 0.7997), (0.095, 0.005, 0.0005), 0.002, metal)
+slab((0, 0.022, 0.800), (0.336, 0.123, 0.0011), 0.006, glass)
+rows = [
+    "fn control option command _ command option < ^ >",
+    "shift Z X C V B N M , . / shift",
+    "caps A S D F G H J K L ; ' return",
+    "tab Q W E R T Y U I O P [ ] |",
+    "` 1 2 3 4 5 6 7 8 9 0 - = delete",
+    "esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 touch",
+]
+weights = {
+    "_": 5.5,
+    "command": 1.36,
+    "shift": 2.3,
+    "caps": 1.75,
+    "return": 1.8,
+    "tab": 1.5,
+    "|": 1.5,
+    "delete": 1.55,
+    "esc": 1.45,
+    "touch": 1.15,
+}
+for row, keys in enumerate(rows):
+    left = -0.165
+    y = -0.027 + 0.0196 * row
+    unit = 0.33 / sum(weights.get(k, 1) for k in keys.split())
+    for k in keys.split():
+        span = unit * weights.get(k, 1)
+        x = left + span / 2
+        left += span
+        slab((x, y, 0.80135), (span - 0.00225, 0.0178, 0.00185), 0.0029, cap, 0.00055)
+        if k == "touch":
+            cylinder((x, y, 0.80237), 0.0073, 0.00018, metal)
+            cylinder((x, y, 0.80251), 0.0066, 0.0002, black)
+        elif k != "_":
+            glyph = b.data.curves.new("Legend", "FONT")
+            glyph.body = k
+            glyph.align_x = "CENTER"
+            glyph.align_y = "CENTER"
+            glyph.size = 0.006 if len(k) == 1 else 0.0036
+            obj(glyph, (x, y, 0.80231), letters)
+for x in [-0.187, 0.187]:
+    for j in range(76):
+        slab(
+            (x, -0.035 + j * 0.00151, 0.79972),
+            (0.018, 0.00052, 0.00007),
+            0.00025,
+            black,
+            0,
+        )
 pitch = radians(10)
-center = Vector((0, 0.086, 0.805)) + Euler((-pitch, 0, 0)).to_matrix() @ Vector(
-    (0, 0, 0.135)
+center = Vector((0, 0.089, 0.801)) + Euler((-pitch, 0, 0)).to_matrix() @ Vector(
+    (0, 0, 0.131)
 )
 lid = obj(None, center, None, (-pitch, 0, 0), "Display")
 parent = lid
-box((0, 0, 0), (0.432, 0.011, 0.272), silver, 0.005)
-box((0, -0.0055, 0), (0.428, 0.003, 0.268), glass, 0.001)
-box((0, -0.0075, 0.127), (0.005, 0.001, 0.005), metal)
+slab((0, 0, -0.002), (0.42, 0.262, 0.0042), 0.012, alloy, 0.00065, True)
+slab((0, -0.0027, -0.002), (0.419, 0.261, 0.0016), 0.0116, glass, 0.00036, True)
 off = material("Matte display", (0.001, 0.002, 0.003), 0.15)
 off.node_tree.nodes.get("Principled BSDF").inputs[
     "Specular IOR Level"
 ].default_value = 0
-box((0, -0.0075, 0), (0.411, 0.001, 0.249), off)
+slab((0, -0.00355, 0), (0.412, 0.251, 0.00018), 0.0077, off, 0, True)
+cylinder((0, -0.00366, 0.1271), 0.00099, 0.00026, metal).rotation_euler.x = pi / 2
 parent = None
 # Stationery.
 for i in range(3):
@@ -537,7 +610,7 @@ def pose(t):
     target = center + Vector(
         (-0.245 * (1 - ease(t / 0.58)), 0, -0.135 * (1 - ease(t / 0.62)))
     )
-    d = 4.70 * exp(log(0.799 / 4.70) * u)
+    d = 4.70 * exp(log(0.788 / 4.70) * u)
     cam.data.lens = 35 + 13 * u
     cam.location = target + Vector(
         (d * sin(yaw) * cos(down), -d * cos(yaw) * cos(down), d * sin(down))
@@ -545,8 +618,15 @@ def pose(t):
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
     b.context.view_layer.update()
     points = []
-    for x, z in [(-0.205, 0.124), (0.205, 0.124), (0.205, -0.124), (-0.205, -0.124)]:
-        q = world_to_camera_view(scene, cam, lid.matrix_world @ Vector((x, -0.008, z)))
+    for x, z in [
+        (-0.206, 0.1255),
+        (0.206, 0.1255),
+        (0.206, -0.1255),
+        (-0.206, -0.1255),
+    ]:
+        q = world_to_camera_view(
+            scene, cam, lid.matrix_world @ Vector((x, -0.00364, z))
+        )
         points.extend([round(q.x, 7), round(1 - q.y, 7)])
     return points
 
@@ -560,17 +640,52 @@ def render(name, w, samples):
     b.ops.render.render(write_still=True)
 
 
-scene.render.resolution_x = 1280
-scene.render.resolution_y = 800
-steps = 100
+def render_master(name, samples):
+    # Render overlapping strips to keep the OptiX denoiser within 4 GB of VRAM.
+    scene.render.use_border = True
+    scene.render.use_crop_to_border = True
+    strips = []
+    for j in range(4):
+        bottom = max(0, 3600 - 1200 * j - 48)
+        top = min(4800, 4800 - 1200 * j + 48)
+        scene.render.border_min_y = bottom / 4800
+        scene.render.border_max_y = top / 4800
+        path = folder / f"strip{j}.png"
+        render(path.stem, 7680, samples)
+        strips.extend(
+            ["(", str(path), "-crop", f"7680x1200+0+{48 if j else 0}", "+repage", ")"]
+        )
+    scene.render.use_border = False
+    output = folder / (name + ".png")
+    subprocess.run(
+        [
+            "magick",
+            *strips,
+            "-append",
+            "-depth",
+            "8",
+            "-strip",
+            "-define",
+            "png:compression-level=1",
+            str(folder / "merged.png"),
+        ],
+        check=True,
+    )
+    (folder / "merged.png").replace(output)
+
+
+scene.render.resolution_x = 7680
+scene.render.resolution_y = 4800
+steps = 159
 coords = [pose(i / steps) for i in range(steps + 1)]
 (folder / "camera.json").write_text(json.dumps(coords, separators=(",", ":")))
-for i in [0, 100] + list(range(1, steps)) if final else [0, 48, 100]:
+scene.cycles.use_auto_tile = False
+for i in [0, steps] + list(range(1, steps)) if final else [steps, 89, 0]:
     pose(i / steps)
     print("FRAME", i, coords[i], flush=True)
     if final:
-        if i in (0, 100):
-            render("poster" + str(i), 1920, 32)
-        render(f"move{i:03d}", 1280, 9)
+        name = f"move{i:03d}"
+        if not (folder / (name + ".png")).exists():
+            render_master(name, 12 if i in (0, steps) else 5)
     else:
-        render("test" + str(i), 960, 8)
+        render("test" + str(i), 1920, 14)
